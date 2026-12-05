@@ -1,6 +1,8 @@
 import type { LocaleDictionary } from "./types";
 import hatimApp from "./projects/hatim-app/tr";
 import { SHOTS as hatimShots } from "./projects/hatim-app/shared";
+import hizir from "./projects/hizir/tr";
+import izlyApp from "./projects/izly-app/tr";
 import outOfOffice from "./projects/out-of-office/tr";
 import { SHOTS as gameShots } from "./projects/out-of-office/shared";
 import { AVATAR, EMAIL, KNOWS_ABOUT, PHOTO, SOCIALS } from "./shared";
@@ -168,7 +170,7 @@ const tr: LocaleDictionary = {
         checks: ["Tüm sayfalar önceden oluşturulmuş", "Site haritası ve yapısal veri", "Türkçe ve İngilizce", "Açık ve koyu tema"],
         badge: "Yayında · bu site",
       },
-      showcase: { projectSlug: "hatim-app", label: "Örnek proje: Hatim App" },
+      showcase: { projectSlug: "izly-app", label: "Örnek proje: izly app" },
     },
     {
       id: "mobile-app",
@@ -227,6 +229,7 @@ const tr: LocaleDictionary = {
         agent: { name: "AI ajanı", task: "sınıflandır · yanıtla" },
         outputs: ["CRM", "Slack", "E-posta"],
       },
+      showcase: { projectSlug: "izly-app", label: "Örnek proje: izly app" },
     },
   ],
 
@@ -235,7 +238,7 @@ const tr: LocaleDictionary = {
       id: "projects",
       question: "Hangi tür projeler alıyorsun?",
       answer:
-        "Web sitesi ve web uygulaması, mobil uygulama, mobil oyun ve yapay zeka otomasyonları; arayüz ve akış tasarımı her projenin parçası. En verimli olduğum yer: net bir sorunu olan, hızlı yayın isteyen ürün ekipleri ve girişimler.",
+        "Web sitesi ve web uygulaması (SaaS dahil), mobil uygulama, mobil oyun, masaüstü uygulaması ve yapay zeka otomasyonları; arayüz ve akış tasarımı her projenin parçası. En verimli olduğum yer: net bir sorunu olan, hızlı yayın isteyen ürün ekipleri ve girişimler.",
     },
     {
       id: "mvp",
@@ -266,7 +269,7 @@ const tr: LocaleDictionary = {
   testimonials: [],
 
   // Listed newest first (by publishedAt) on the portfolio page; the home page previews the newest.
-  projects: [outOfOffice, hatimApp],
+  projects: [izlyApp, hizir, outOfOffice, hatimApp],
 };
 
 export default tr;

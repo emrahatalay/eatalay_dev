@@ -1,15 +1,22 @@
 import { useTranslations } from "next-intl";
-import type { ProjectStory as Story } from "@/core/domain/entities";
+import type { ProjectDevice, ProjectStory as Story } from "@/core/domain/entities";
 import { Chip } from "@/presentation/components/atoms/Chip";
-import { PhoneFrame } from "@/presentation/components/molecules/PhoneFrame";
+import { DeviceFrame, isWide } from "@/presentation/components/molecules/DeviceFrame";
 import { RichHeadline } from "@/presentation/components/molecules/RichHeadline";
+import { cx } from "@/shared/lib/cx";
 import styles from "./ProjectStory.module.css";
 
-export function ProjectStory({ story }: { readonly story: Story }) {
+export interface ProjectStoryProps {
+  readonly story: Story;
+  readonly device?: ProjectDevice;
+  readonly url?: string;
+}
+
+export function ProjectStory({ story, device = "phone", url }: ProjectStoryProps) {
   const t = useTranslations("Project");
 
   return (
-    <section className={styles.story} id="story" aria-labelledby="story-title">
+    <section className={cx(styles.story, isWide(device) && styles.wide)} id="story" aria-labelledby="story-title">
       <div className={styles.text}>
         <Chip>{t("storyEyebrow")}</Chip>
         <RichHeadline id="story-title" text={story.headline} className={styles.headline} />
@@ -26,9 +33,11 @@ export function ProjectStory({ story }: { readonly story: Story }) {
 
       <div className={styles.visual}>
         <div className={styles.glow} aria-hidden="true" />
-        <PhoneFrame
+        <DeviceFrame
+          device={device}
+          url={url}
           image={story.screenshot.image}
-          sizes="(max-width: 640px) 62vw, 300px"
+          sizes={isWide(device) ? "(max-width: 900px) 92vw, 560px" : "(max-width: 640px) 62vw, 300px"}
           className={styles.phone}
         />
       </div>

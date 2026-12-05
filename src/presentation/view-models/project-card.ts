@@ -34,5 +34,7 @@ export function toProjectCard(project: Project, locale: Locale, labels: ProjectC
     dateLabel: formatMonth(project.publishedAt, locale),
     palette: project.palette,
     phones: [second.image, first.image],
+    device: project.device ?? "phone",
+    url: project.displayUrl,
   };
 }

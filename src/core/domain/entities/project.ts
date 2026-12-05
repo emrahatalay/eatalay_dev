@@ -56,7 +56,7 @@ export interface ProjectPalette {
 
 /** What schema.org should say the product is. */
 export interface ProjectSchema {
-  readonly type: "VideoGame" | "MobileApplication";
+  readonly type: "VideoGame" | "MobileApplication" | "SoftwareApplication" | "WebApplication";
   readonly category: string;
   readonly genre?: readonly string[];
   readonly platforms: readonly string[];
@@ -167,6 +167,9 @@ export interface ProjectTeaser {
 /** What kind of product a project is; drives the portfolio filter. */
 export type ProjectKind = "game" | "app" | "web" | "automation";
 
+/** What the screenshots were taken on; decides the frame they are drawn in. */
+export type ProjectDevice = "phone" | "desktop" | "browser";
+
 /** Where the product stands today. */
 export type ProjectStatus = "live" | "in-development";
 
@@ -180,6 +183,10 @@ export interface Project {
   readonly publishedAt: string;
   /** Labels such as "Unity 6", "Android · iOS". */
   readonly badges: readonly string[];
+  /** Frame for every screenshot of the project; phones by default. */
+  readonly device?: ProjectDevice;
+  /** Address shown in the browser bar when `device` is "browser". */
+  readonly displayUrl?: string;
   readonly link: ProjectLink;
   readonly labels: ProjectLabels;
   readonly palette: ProjectPalette;

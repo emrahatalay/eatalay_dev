@@ -96,3 +96,23 @@
     padding: 18px;
   }
 }
+
+/* Wide screenshots get an even split and the full column. */
+.wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.wide .phone {
+  width: 100%;
+  transform: rotate(1.5deg);
+}
+
+@media (max-width: 900px) {
+  .wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide .phone {
+    width: min(560px, 100%);
+  }
+}

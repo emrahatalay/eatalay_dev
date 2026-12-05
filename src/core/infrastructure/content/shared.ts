@@ -22,6 +22,8 @@ export const KNOWS_ABOUT = [
   "Kotlin",
   "Flutter",
   "Unity",
+  "Rust",
+  "Tauri",
   "C#",
   "Web development",
   "Next.js",

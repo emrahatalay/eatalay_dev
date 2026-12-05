@@ -17,12 +17,12 @@ export async function generateStaticParams() {
 }
 
 /** Reads a bundled screenshot back from src/assets by its original file name (the bundler adds a hash). */
-async function screenshotDataUri(slug: string, src: string): Promise<string | null> {
+async function screenshotDataUri(slug: string, src: string, width = 428): Promise<string | null> {
   const name = basename(src).split(".")[0];
   try {
     // Screenshots ship as WebP; the OG renderer only reads PNG/JPEG, so convert at build time.
     const webp = await readFile(join(process.cwd(), "src/assets/images", slug, `${name}.webp`));
-    const jpeg = await sharp(webp).resize({ width: 428 }).jpeg({ quality: 82 }).toBuffer();
+    const jpeg = await sharp(webp).resize({ width }).jpeg({ quality: 82 }).toBuffer();
     return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
   } catch {
     return null;
@@ -35,7 +35,7 @@ function glow(hex: string, alpha: number): string {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
 }
 
-/** Share card for a project: name, slogan and the two hero screenshots in phone frames. */
+/** Share card for a project: name, slogan and the hero screenshots, in phone frames or one app window. */
 export default async function ProjectOpenGraphImage({
   params,
 }: {
@@ -46,8 +46,11 @@ export default async function ProjectOpenGraphImage({
   const page = await loadProjectPage(locale, slug);
   const font = await readFile(join(process.cwd(), "src/assets/fonts/ArchivoBlack-Regular.ttf"));
   const project = page?.project;
+  const wide = project?.device === "desktop" || project?.device === "browser";
   const shots = project
-    ? await Promise.all(project.hero.phones.map((p) => screenshotDataUri(slug, p.image.src)))
+    ? wide
+      ? [await screenshotDataUri(slug, project.hero.phones[0].image.src, 1120)]
+      : await Promise.all(project.hero.phones.map((p) => screenshotDataUri(slug, p.image.src)))
     : [];
 
   return new ImageResponse(
@@ -80,7 +83,7 @@ export default async function ProjectOpenGraphImage({
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 104, lineHeight: 0.95 }}>
-              {(project?.hero.title ?? "").toLocaleUpperCase(locale)}
+              {displayTitle(project?.hero.title ?? "", locale)}
             </div>
             <div style={{ display: "flex", fontSize: 40, color: project?.palette.soft ?? "#f05a1a", marginTop: 12 }}>
               {project?.hero.accent ?? ""}
@@ -94,7 +97,31 @@ export default async function ProjectOpenGraphImage({
           </div>
         </div>
         <div style={{ display: "flex", position: "relative", flex: 1 }}>
-          {shots.map((uri, i) =>
+          {wide && shots[0] ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                position: "absolute",
+                top: 150,
+                left: 10,
+                width: 600,
+                borderRadius: 16,
+                overflow: "hidden",
+                background: "#1b1925",
+                border: "2px solid rgba(255,255,255,.18)",
+                transform: "rotate(-3deg)",
+              }}
+            >
+              <div style={{ display: "flex", gap: 8, padding: "10px 14px" }}>
+                {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+                  <div key={c} style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: c }} />
+                ))}
+              </div>
+              <img src={shots[0]} width={600} height={375} style={{ objectFit: "cover", objectPosition: "left top" }} alt="" />
+            </div>
+          ) : null}
+          {(wide ? [] : shots).map((uri, i) =>
             uri ? (
               <div
                 key={uri.slice(-24)}
@@ -132,4 +159,9 @@ function footerLine(badges: readonly string[], maxLength = 44): string {
     line = next;
   }
   return line;
+}
+
+/** Titles are set in capitals, except all-lowercase brand names (e.g. "izly app"), which stay as written. */
+function displayTitle(title: string, locale: string): string {
+  return title === title.toLocaleLowerCase(locale) ? title : title.toLocaleUpperCase(locale);
 }

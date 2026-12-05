@@ -112,3 +112,29 @@
     transform: none;
   }
 }
+
+/* Wide screenshots: bigger tiles, no zig-zag. */
+.wide .phone {
+  width: 520px;
+}
+
+.wide .item:nth-child(odd) .phone {
+  transform: none;
+}
+
+.wide .item:hover .phone {
+  transform: translateY(-6px);
+}
+
+.wide .caption {
+  max-width: 520px;
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .wide .phone,
+  .wide .caption {
+    width: 84vw;
+    max-width: 84vw;
+  }
+}

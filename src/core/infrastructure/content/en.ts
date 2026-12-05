@@ -1,6 +1,8 @@
 import type { LocaleDictionary } from "./types";
 import hatimApp from "./projects/hatim-app/en";
 import { SHOTS as hatimShots } from "./projects/hatim-app/shared";
+import hizir from "./projects/hizir/en";
+import izlyApp from "./projects/izly-app/en";
 import outOfOffice from "./projects/out-of-office/en";
 import { SHOTS as gameShots } from "./projects/out-of-office/shared";
 import { AVATAR, EMAIL, KNOWS_ABOUT, PHOTO, SOCIALS } from "./shared";
@@ -166,7 +168,7 @@ const en: LocaleDictionary = {
         checks: ["Every page prerendered", "Sitemap and structured data", "Turkish and English", "Light and dark theme"],
         badge: "Live · this site",
       },
-      showcase: { projectSlug: "hatim-app", label: "Case study: Hatim App" },
+      showcase: { projectSlug: "izly-app", label: "Case study: izly app" },
     },
     {
       id: "mobile-app",
@@ -225,6 +227,7 @@ const en: LocaleDictionary = {
         agent: { name: "AI agent", task: "classify · reply" },
         outputs: ["CRM", "Slack", "Email"],
       },
+      showcase: { projectSlug: "izly-app", label: "Case study: izly app" },
     },
   ],
 
@@ -233,7 +236,7 @@ const en: LocaleDictionary = {
       id: "projects",
       question: "What kind of projects do you take on?",
       answer:
-        "Websites and web apps, mobile apps, mobile games and AI automations, with interface and flow design part of every project. I'm most effective with product teams and startups that have a clear problem and want to ship fast.",
+        "Websites and web apps (SaaS included), mobile apps, mobile games, desktop apps and AI automations, with interface and flow design part of every project. I'm most effective with product teams and startups that have a clear problem and want to ship fast.",
     },
     {
       id: "mvp",
@@ -264,7 +267,7 @@ const en: LocaleDictionary = {
   testimonials: [],
 
   // Listed newest first (by publishedAt) on the portfolio page; the home page previews the newest.
-  projects: [outOfOffice, hatimApp],
+  projects: [izlyApp, hizir, outOfOffice, hatimApp],
 };
 
 export default en;

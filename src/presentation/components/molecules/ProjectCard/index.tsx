@@ -1,6 +1,7 @@
-import type { ImageAsset, ProjectPalette, ProjectStatus } from "@/core/domain/entities";
+import type { ImageAsset, ProjectDevice, ProjectPalette, ProjectStatus } from "@/core/domain/entities";
 import { SerifAccent } from "@/presentation/components/atoms/SerifAccent";
-import { PhoneFrame } from "@/presentation/components/molecules/PhoneFrame";
+import { DeviceFrame, isWide } from "@/presentation/components/molecules/DeviceFrame";
+import { cx } from "@/shared/lib/cx";
 import { paletteStyle } from "@/presentation/theme/project-palette";
 import styles from "./ProjectCard.module.css";
 
@@ -18,8 +19,10 @@ export interface ProjectCardData {
   readonly statusLabel: string;
   readonly dateLabel: string;
   readonly palette: ProjectPalette;
-  /** Front phone first. */
+  /** Front screenshot first. */
   readonly phones: readonly [ImageAsset, ImageAsset];
+  readonly device: ProjectDevice;
+  readonly url?: string;
 }
 
 export interface ProjectCardProps {
@@ -31,13 +34,26 @@ export interface ProjectCardProps {
 export function ProjectCard({ card, headingLevel: Heading = "h3" }: ProjectCardProps) {
   const [front, back] = card.phones;
   const titleId = `card-${card.slug}`;
+  const wide = isWide(card.device);
 
   return (
     <article className={styles.card} style={paletteStyle(card.palette)} aria-labelledby={titleId}>
-      <div className={styles.visual} aria-hidden="true">
+      <div className={cx(styles.visual, wide && styles.wide)} aria-hidden="true">
         <div className={styles.glow} />
-        <PhoneFrame image={{ ...back, alt: "" }} sizes="150px" className={styles.back} />
-        <PhoneFrame image={{ ...front, alt: "" }} sizes="170px" className={styles.front} />
+        <DeviceFrame
+          device={card.device}
+          url={card.url}
+          image={{ ...back, alt: "" }}
+          sizes={wide ? "240px" : "150px"}
+          className={styles.back}
+        />
+        <DeviceFrame
+          device={card.device}
+          url={card.url}
+          image={{ ...front, alt: "" }}
+          sizes={wide ? "300px" : "170px"}
+          className={styles.front}
+        />
       </div>
 
       <div className={styles.meta}>

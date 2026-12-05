@@ -22,6 +22,7 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
   const t = useTranslations();
   const { profile, content, services, project, locale } = page;
   const home = localePath(locale);
+  const frame = { device: project.device, url: project.displayUrl };
 
   const navItems: NavItem[] = [
     { href: "#top", label: project.labels.nav },
@@ -57,9 +58,9 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
       />
       <main id="main" tabIndex={-1}>
         <ProjectFacts facts={project.facts} />
-        <ProjectStory story={project.story} />
-        <ProjectGallery shots={project.gallery} title={project.labels.galleryTitle} hint={project.labels.galleryHint} />
-        <ProjectMechanics mechanics={project.mechanics} eyebrow={project.labels.mechanicsEyebrow} />
+        <ProjectStory story={project.story} {...frame} />
+        <ProjectGallery shots={project.gallery} title={project.labels.galleryTitle} hint={project.labels.galleryHint} {...frame} />
+        <ProjectMechanics mechanics={project.mechanics} eyebrow={project.labels.mechanicsEyebrow} {...frame} />
         <ProjectRoster groups={project.roster} title={project.labels.rosterTitle} />
         <ProjectArchitecture architecture={project.architecture} />
         <ProjectWorkflow workflow={project.workflow} />

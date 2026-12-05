@@ -275,3 +275,50 @@
     height: 300px;
   }
 }
+
+/* Wide screenshots (desktop app or browser): a large front window over a smaller one behind it. */
+.wide .front {
+  left: 52%;
+  width: min(580px, 100%);
+  transform: translate(-50%, -38%) rotate(2deg);
+}
+
+.wide .back {
+  left: 36%;
+  width: min(440px, 76%);
+  transform: translate(-50%, -88%) rotate(-4deg);
+}
+
+@media (max-width: 1080px) {
+  .wide {
+    height: 520px;
+  }
+
+  .wide .front {
+    left: 54%;
+  }
+
+  .wide .back {
+    left: 40%;
+  }
+}
+
+@media (max-width: 640px) {
+  .wide {
+    height: 340px;
+  }
+
+  .wide .front {
+    left: 54%;
+    width: 88%;
+    max-width: none;
+    transform: translate(-50%, -36%) rotate(2deg);
+  }
+
+  .wide .back {
+    left: 42%;
+    width: 70%;
+    max-width: none;
+    transform: translate(-50%, -82%) rotate(-4deg);
+  }
+}

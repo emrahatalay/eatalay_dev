@@ -182,3 +182,40 @@
     transform: none;
   }
 }
+
+/* Wide screenshots: the window sits under the text and peeks out of the card's bottom edge. */
+.wide .card {
+  grid-template-columns: minmax(0, 1fr);
+  padding-right: 30px;
+}
+
+.wide .visual {
+  justify-self: stretch;
+  width: auto;
+  height: 250px;
+}
+
+.wide .phone {
+  width: min(560px, 100%);
+  transform: rotate(-1.5deg);
+  transform-origin: top left;
+  left: 8px;
+  top: 8px;
+}
+
+@media (max-width: 640px) {
+  .wide .card {
+    padding-right: 20px;
+  }
+
+  .wide .visual {
+    width: auto;
+    height: 200px;
+  }
+
+  .wide .phone {
+    width: 100%;
+    transform: none;
+    left: 0;
+  }
+}

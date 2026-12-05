@@ -1,17 +1,21 @@
-import type { Mechanic } from "@/core/domain/entities";
+import type { Mechanic, ProjectDevice } from "@/core/domain/entities";
 import { Chip } from "@/presentation/components/atoms/Chip";
-import { PhoneFrame } from "@/presentation/components/molecules/PhoneFrame";
+import { DeviceFrame, isWide } from "@/presentation/components/molecules/DeviceFrame";
+import { cx } from "@/shared/lib/cx";
 import styles from "./ProjectMechanics.module.css";
 
 /** The signature mechanics, each with its screenshot and the class behind it. */
 export interface ProjectMechanicsProps {
   readonly mechanics: readonly Mechanic[];
   readonly eyebrow: string;
+  readonly device?: ProjectDevice;
+  readonly url?: string;
 }
 
-export function ProjectMechanics({ mechanics, eyebrow }: ProjectMechanicsProps) {
+export function ProjectMechanics({ mechanics, eyebrow, device = "phone", url }: ProjectMechanicsProps) {
+  const wide = isWide(device);
   return (
-    <section className={styles.mechanics} aria-labelledby="mechanics-title">
+    <section className={cx(styles.mechanics, wide && styles.wide)} aria-labelledby="mechanics-title">
       <h2 id="mechanics-title" className={styles.eyebrowWrap}>
         <Chip>{eyebrow}</Chip>
       </h2>
@@ -36,7 +40,13 @@ export function ProjectMechanics({ mechanics, eyebrow }: ProjectMechanicsProps) 
               <code className={styles.code}>{m.codeName}</code>
             </div>
             <div className={styles.visual}>
-              <PhoneFrame image={m.screenshot.image} sizes="(max-width: 640px) 60vw, 260px" className={styles.phone} />
+              <DeviceFrame
+                device={device}
+                url={url}
+                image={m.screenshot.image}
+                sizes={wide ? "(max-width: 640px) 90vw, 560px" : "(max-width: 640px) 60vw, 260px"}
+                className={styles.phone}
+              />
             </div>
           </article>
         ))}
