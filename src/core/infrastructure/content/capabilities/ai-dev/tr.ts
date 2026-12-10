@@ -94,12 +94,12 @@ const aiDev: Capability = {
     },
   ],
   card: {
-    text: "Ajan ekibiyle paralel üretim; mimari, inceleme ve yayın kararı insanda. Dört yayındaki ürünün ortak yöntemi.",
+    text: "Ajan ekibiyle paralel üretim; mimari, inceleme ve yayın kararı insanda. Dört ürünün ortak yöntemi.",
   },
   seo: {
     title: "Yapay Zeka ile Yazılım Geliştirme · Emrah Atalay",
     description:
-      "Yapay zeka ajanlarıyla paralel yazılım geliştirme: araştırma, kod, test ve belge ajanlarda, mimari ve onay insanda. Dört yayındaki ürünle kanıtlanmış yöntem.",
+      "Yapay zeka ajanlarıyla paralel yazılım geliştirme: araştırma, kod, test ve belge ajanlarda, mimari ve onay insanda. Dört üründe kanıtlanmış yöntem.",
     keywords: [
       "yapay zeka ile yazılım geliştirme",
       "yapay zeka ile uygulama geliştirme",

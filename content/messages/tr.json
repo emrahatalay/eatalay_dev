@@ -10,7 +10,8 @@
     "faq": "SSS",
     "cta": "Birlikte çalışalım",
     "openMenu": "Menüyü aç",
-    "closeMenu": "Menüyü kapat"
+    "closeMenu": "Menüyü kapat",
+    "capabilities": "Yetkinlikler"
   },
   "Theme": {
     "toggle": "Açık ve koyu tema arasında geç"
@@ -145,5 +146,8 @@
     "next": "Sırada",
     "ctaEyebrow": "Birlikte yapalım",
     "ctaPrimary": "Görüşme ayarla"
+  },
+  "Capabilities": {
+    "count": "{areas} alan · {products} ürün"
   }
 }

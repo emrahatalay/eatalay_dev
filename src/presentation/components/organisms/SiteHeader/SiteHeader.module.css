@@ -84,8 +84,9 @@
 }
 
 @media (max-width: 1080px) {
+  /* .actions raises specificity over ButtonLink's display, whose CSS can load later in production. */
   .primary,
-  .cta {
+  .actions .cta {
     display: none;
   }
 

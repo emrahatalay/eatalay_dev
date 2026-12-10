@@ -94,12 +94,12 @@ const aiDev: Capability = {
     },
   ],
   card: {
-    text: "Parallel production with an agent team; architecture, review and the release call stay with a person. The shared method behind four live products.",
+    text: "Parallel production with an agent team; architecture, review and the release call stay with a person. The shared method behind four products.",
   },
   seo: {
     title: "AI-Assisted Software Development · Emrah Atalay",
     description:
-      "Parallel software development with AI agents: research, code, tests and docs by agents, architecture and approval by a person. Proven on four live products.",
+      "Parallel software development with AI agents: research, code, tests and docs by agents, architecture and approval by a person. Proven on four products.",
     keywords: [
       "AI-assisted software development",
       "AI app development",

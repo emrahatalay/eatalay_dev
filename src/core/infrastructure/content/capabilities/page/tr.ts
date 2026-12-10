@@ -3,13 +3,13 @@ import type { CapabilitiesPageContent } from "../../../../domain/entities";
 const page: CapabilitiesPageContent = {
   hero: {
     eyebrow: "Yetkinlikler",
-    title: "Altı alanda, yayındaki ürünlerle kanıtlanmış yetkinlik",
+    title: "Altı alanda, kendi ürünlerimle kanıtlanmış yetkinlik",
     intro:
       "Bağımsız bir geliştirici olarak web, mobil, oyun, masaüstü ve yapay zeka alanlarında ürün geliştiriyorum. Her alanda yöntemim aynı: yapay zeka ajanları paralel üretir, mimari ve son karar bende kalır. Aşağıdaki her sayfa, o alandaki işi kendi ürünlerimle gösteriyor.",
   },
   labels: {
     deliverables: "Kapsam",
-    proof: "Yayındaki örnekler",
+    proof: "Örnek ürünler",
     approach: "Yaklaşım",
     stack: "Teknolojiler",
     faq: "Sık sorulan sorular",
@@ -40,7 +40,7 @@ const page: CapabilitiesPageContent = {
   seo: {
     title: "Yetkinlikler: Web, Mobil, Oyun, Masaüstü ve Yapay Zeka",
     description:
-      "Emrah Atalay'ın yetkinlikleri: web ve SaaS, mobil uygulama, Unity ile mobil oyun, masaüstü yazılım ve yapay zeka otomasyonu; her biri yayındaki ürünlerle.",
+      "Emrah Atalay'ın yetkinlikleri: web ve SaaS, mobil uygulama, Unity ile mobil oyun, masaüstü yazılım ve yapay zeka otomasyonu; her biri kendi ürünlerimle.",
     keywords: [
       "bağımsız yazılım geliştirici",
       "freelance yazılım geliştirici",

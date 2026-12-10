@@ -1,0 +1,277 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  /* Above later sections, so the pinned header inside it stays on top. */
+  z-index: 30;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  color: var(--on-night);
+  background: var(--night);
+}
+
+/* A single glow in the product's main colour. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(560px 440px at 78% 40%, color-mix(in srgb, var(--p-hot) 26%, transparent), transparent 70%),
+    var(--p-block);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(var(--on-night-rgb), 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--on-night-rgb), 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask: radial-gradient(900px 600px at 30% 50%, #000, transparent 75%);
+  mask: radial-gradient(900px 600px at 30% 50%, #000, transparent 75%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 24px;
+  min-height: clamp(640px, calc(100svh - 48px), 820px);
+  padding: 110px clamp(20px, 4vw, 56px) 56px;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(var(--on-night-rgb), 0.86);
+  background: rgba(var(--on-night-rgb), 0.07);
+  border: 1px solid rgba(var(--on-night-rgb), 0.12);
+  animation: fade-up 0.9s var(--ease-out) both 0.05s;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-gold);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--p-gold) 70%, transparent);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+/* Not released yet: a steady dot, no "live" pulse. */
+.title {
+  margin-top: 22px;
+  font-size: clamp(40px, 1.6rem + 3.6vw, 84px);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  /* Room for the dot on the Turkish capital İ. */
+  padding-top: 0.08em;
+  animation: fade-up 1s var(--ease-out) both 0.12s;
+}
+
+.slogan {
+  margin-top: 22px;
+  color: var(--p-cool-ink);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(20px, 0.9rem + 1.3vw, 30px);
+  letter-spacing: -0.02em;
+  animation: fade-up 1s var(--ease-out) both 0.2s;
+}
+
+.summary {
+  max-width: 520px;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(var(--on-night-rgb), 0.72);
+  animation: fade-up 1s var(--ease-out) both 0.26s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  animation: fade-up 1s var(--ease-out) both 0.32s;
+}
+
+.devices {
+  position: relative;
+  height: 640px;
+}
+
+.front,
+.back {
+  position: absolute;
+  top: 50%;
+}
+
+.front {
+  left: 46%;
+  z-index: 2;
+  width: 300px;
+  transform: translate(-50%, -50%) rotate(4deg);
+  animation: phone-in 1.2s var(--ease-out) both 0.25s;
+}
+
+.back {
+  left: 24%;
+  z-index: 1;
+  width: 250px;
+  transform: translate(-50%, -54%) rotate(-9deg);
+  filter: brightness(0.82);
+  animation: phone-in-back 1.2s var(--ease-out) both 0.1s;
+}
+
+.halo {
+  position: absolute;
+  left: 42%;
+  top: 50%;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--p-hot) 26%, transparent), transparent);
+  transform: translate(-50%, -50%);
+  filter: blur(10px);
+}
+
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -38%) rotate(12deg);
+  }
+}
+
+@keyframes phone-in-back {
+  from {
+    opacity: 0;
+    transform: translate(-30%, -46%) rotate(-2deg);
+  }
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 120px;
+  }
+
+  .devices {
+    height: 600px;
+  }
+
+  .front {
+    left: 58%;
+  }
+
+  .back {
+    left: 36%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    border-radius: var(--radius-md);
+  }
+
+  .layout {
+    padding: 96px 18px 24px;
+  }
+
+  .summary {
+    font-size: 15px;
+  }
+
+  .devices {
+    height: 480px;
+  }
+
+  .front {
+    left: 60%;
+    width: 56%;
+    max-width: 230px;
+  }
+
+  .back {
+    left: 34%;
+    width: 46%;
+    max-width: 190px;
+  }
+
+  .halo {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* Wide screenshots (desktop app or browser): a large front window over a smaller one behind it. */
+.wide .front {
+  left: 52%;
+  width: min(580px, 100%);
+  transform: translate(-50%, -38%) rotate(2deg);
+}
+
+.wide .back {
+  left: 36%;
+  width: min(440px, 76%);
+  transform: translate(-50%, -88%) rotate(-4deg);
+}
+
+@media (max-width: 1080px) {
+  .wide {
+    height: 520px;
+  }
+
+  .wide .front {
+    left: 54%;
+  }
+
+  .wide .back {
+    left: 40%;
+  }
+}
+
+@media (max-width: 640px) {
+  .wide {
+    height: 340px;
+  }
+
+  .wide .front {
+    left: 54%;
+    width: 88%;
+    max-width: none;
+    transform: translate(-50%, -36%) rotate(2deg);
+  }
+
+  .wide .back {
+    left: 42%;
+    width: 70%;
+    max-width: none;
+    transform: translate(-50%, -82%) rotate(-4deg);
+  }
+}
+
+/* The delivery log stands in for a product on the AI-assisted development page. */
+.log {
+  display: flex;
+  justify-content: center;
+  animation: fade-up 1.2s var(--ease-out) both 0.25s;
+}
+
+.log > * {
+  max-width: 460px;
+}

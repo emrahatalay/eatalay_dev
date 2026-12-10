@@ -3,13 +3,13 @@ import type { CapabilitiesPageContent } from "../../../../domain/entities";
 const page: CapabilitiesPageContent = {
   hero: {
     eyebrow: "Capabilities",
-    title: "Six capabilities, proven by live products",
+    title: "Six capabilities, proven by my own products",
     intro:
       "As an independent developer I build products across web, mobile, games, desktop and AI. The method is the same in every area: AI agents work in parallel, while architecture and the final call stay with me. Each page below shows the work in that area through my own products.",
   },
   labels: {
     deliverables: "Scope",
-    proof: "Live examples",
+    proof: "Product examples",
     approach: "Approach",
     stack: "Technologies",
     faq: "Frequently asked questions",
@@ -40,7 +40,7 @@ const page: CapabilitiesPageContent = {
   seo: {
     title: "Capabilities: Web, Mobile, Games, Desktop and AI · Emrah Atalay",
     description:
-      "Emrah Atalay's capabilities: web and SaaS, mobile apps, mobile games with Unity, desktop software and AI automation, each one shown through live products.",
+      "Emrah Atalay's capabilities: web and SaaS, mobile apps, mobile games with Unity, desktop software and AI automation, each one shown through products I built.",
     keywords: ["independent software developer", "freelance software developer", "AI-assisted development", "web mobile game development", "Emrah Atalay"],
   },
 };

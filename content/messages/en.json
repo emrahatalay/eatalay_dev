@@ -10,7 +10,8 @@
     "faq": "FAQ",
     "cta": "Let's work together",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "capabilities": "Capabilities"
   },
   "Theme": {
     "toggle": "Switch between light and dark theme"
@@ -145,5 +146,8 @@
     "next": "Up next",
     "ctaEyebrow": "Let's build one",
     "ctaPrimary": "Book a call"
+  },
+  "Capabilities": {
+    "count": "{areas} areas · {products} products"
   }
 }
