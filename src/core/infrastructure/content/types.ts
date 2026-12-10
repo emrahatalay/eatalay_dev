@@ -1,4 +1,6 @@
 import type {
+  CapabilitiesPageContent,
+  Capability,
   FaqItem,
   PageContent,
   Profile,
@@ -15,4 +17,6 @@ export interface LocaleDictionary {
   readonly faqs: readonly FaqItem[];
   readonly testimonials: readonly Testimonial[];
   readonly projects: readonly Project[];
+  readonly capabilities: readonly Capability[];
+  readonly capabilitiesPage: CapabilitiesPageContent;
 }

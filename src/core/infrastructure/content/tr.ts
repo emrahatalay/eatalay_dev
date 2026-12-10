@@ -1,4 +1,5 @@
 import type { LocaleDictionary } from "./types";
+import { capabilities, capabilitiesPage } from "./capabilities/tr";
 import hatimApp from "./projects/hatim-app/tr";
 import { SHOTS as hatimShots } from "./projects/hatim-app/shared";
 import hizir from "./projects/hizir/tr";
@@ -158,6 +159,7 @@ const tr: LocaleDictionary = {
   services: [
     {
       id: "web-development",
+      capabilityId: "web",
       shortTitle: "Web geliştirme",
       title: { lead: "Web", accent: "Geliştirme" },
       description:
@@ -174,6 +176,7 @@ const tr: LocaleDictionary = {
     },
     {
       id: "mobile-app",
+      capabilityId: "mobile",
       shortTitle: "Mobil uygulama",
       title: { lead: "Mobil", accent: "Uygulama" },
       description:
@@ -195,6 +198,7 @@ const tr: LocaleDictionary = {
     },
     {
       id: "mobile-game",
+      capabilityId: "game",
       shortTitle: "Mobil oyun",
       title: { lead: "Mobil", accent: "Oyun" },
       description:
@@ -217,6 +221,7 @@ const tr: LocaleDictionary = {
     },
     {
       id: "ai-automation",
+      capabilityId: "automation",
       shortTitle: "AI otomasyon",
       title: { lead: "AI", accent: "Otomasyon" },
       description:
@@ -270,6 +275,9 @@ const tr: LocaleDictionary = {
 
   // Listed newest first (by publishedAt) on the portfolio page; the home page previews the newest.
   projects: [izlyApp, hizir, outOfOffice, hatimApp],
+
+  capabilities,
+  capabilitiesPage,
 };
 
 export default tr;

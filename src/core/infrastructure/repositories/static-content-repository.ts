@@ -1,5 +1,6 @@
 import type { Locale } from "../../domain/locale";
 import type {
+  CapabilityRepository,
   FaqRepository,
   PageContentRepository,
   ProfileRepository,
@@ -18,6 +19,7 @@ export type DictionaryLoaders = Readonly<Record<Locale, () => Promise<LocaleDict
  */
 export class StaticContentRepository
   implements
+    CapabilityRepository,
     ProfileRepository,
     PageContentRepository,
     ServiceRepository,
@@ -53,5 +55,13 @@ export class StaticContentRepository
 
   async getProjects(locale: Locale) {
     return (await this.load(locale)).projects;
+  }
+
+  async getCapabilities(locale: Locale) {
+    return (await this.load(locale)).capabilities;
+  }
+
+  async getCapabilitiesPage(locale: Locale) {
+    return (await this.load(locale)).capabilitiesPage;
   }
 }
