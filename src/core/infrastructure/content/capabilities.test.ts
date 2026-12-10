@@ -102,3 +102,14 @@ for (const locale of LOCALES) {
     });
   });
 }
+
+describe("capabilities (en)", () => {
+  /** Product names keep their own spelling in English. */
+  const NAMES = ["Hızır"];
+
+  test("is written in English, not left as the Turkish skeleton", () => {
+    let text = JSON.stringify([en.capabilities, en.capabilitiesPage]);
+    for (const name of NAMES) text = text.replaceAll(name, "");
+    expect(text).not.toMatch(/[çğışöüÇĞİŞÖÜâî]/);
+  });
+});
