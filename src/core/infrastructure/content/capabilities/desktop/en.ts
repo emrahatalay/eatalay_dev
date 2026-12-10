@@ -10,7 +10,7 @@ const desktop: Capability = {
     title: "Desktop app development",
     slogan: "Light, fast, on three operating systems.",
     summary:
-      "I build desktop apps for Windows, macOS and Linux with Rust and Tauri. The engine that does the heavy work is separate from the interface; installers stay small, memory use stays low and updates are signed.",
+      "I build light desktop apps for Windows, macOS and Linux. AI agents write, test and measure in parallel, while architecture, performance targets and release approval stay with me. Installers stay small, memory use stays low and updates are signed.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -47,8 +47,8 @@ const desktop: Capability = {
       text: "Speed and memory targets are measured against a throttled local server, real downloads and values read from the operating system.",
     },
     {
-      title: "Decisions in writing",
-      text: "The reason behind every technical choice, from protocol to file permissions, is recorded in the repository.",
+      title: "Agents in parallel, decisions with a person",
+      text: "Agents write, test and measure in parallel; performance targets, architecture and the release call stay with me. The reason behind every decision is recorded in the repository.",
     },
     {
       title: "Every release checked on three systems",

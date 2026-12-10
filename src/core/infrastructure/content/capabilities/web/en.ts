@@ -51,8 +51,8 @@ const web: Capability = {
       text: "Scheduled jobs are claimed with database row locks, so a post is never published twice.",
     },
     {
-      title: "Checked with realistic data",
-      text: "Every screen is reviewed in a real browser against sample accounts and data before it ships.",
+      title: "Agents build, a person approves",
+      text: "Agents build modules in parallel from the project's rules document and test them; every screen is tried in a real browser with sample data and nothing merges without my approval.",
     },
     {
       title: "Releases that can roll back",

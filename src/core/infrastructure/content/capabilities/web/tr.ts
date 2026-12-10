@@ -51,8 +51,8 @@ const web: Capability = {
       text: "Zamanlanmış işler veritabanı satır kilitleriyle sahiplenilir; bir gönderi asla iki kez yayınlanmaz.",
     },
     {
-      title: "Gerçeğe yakın veriyle denetim",
-      text: "Her ekran örnek hesaplar ve verilerle, yayından önce gerçek bir tarayıcıda kontrol edilir.",
+      title: "Ajan yazar, insan onaylar",
+      text: "Ajanlar modülleri proje kural belgesine göre paralel yazar ve test eder; her ekran örnek verilerle gerçek tarayıcıda denenir, onayım olmadan birleşmez.",
     },
     {
       title: "Geri alınabilen yayın",

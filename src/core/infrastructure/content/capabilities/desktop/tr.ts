@@ -10,7 +10,7 @@ const desktop: Capability = {
     title: "Masaüstü yazılım geliştirme",
     slogan: "Hafif, hızlı, üç işletim sisteminde.",
     summary:
-      "Rust ve Tauri ile Windows, macOS ve Linux'ta çalışan masaüstü uygulamaları geliştiriyorum. Ağır işi yapan motor ile arayüz ayrıdır; kurulum dosyası küçük, bellek kullanımı düşük, güncellemeler imzalıdır.",
+      "Windows, macOS ve Linux'ta çalışan, hafif masaüstü uygulamaları geliştiriyorum. Yapay zeka ajanları paralel yazar, test eder ve ölçer; mimari, performans hedefleri ve yayın onayı bende kalır. Kurulum dosyası küçük, bellek kullanımı düşük, güncellemeler imzalıdır.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -47,8 +47,8 @@ const desktop: Capability = {
       text: "Hız ve bellek hedefleri kısıtlı yerel sunucu, gerçek indirmeler ve işletim sisteminden okunan değerlerle ölçülür.",
     },
     {
-      title: "Yazılı kararlar",
-      text: "Protokol seçiminden dosya izinlerine kadar her teknik kararın nedeni depoda kayıtlıdır.",
+      title: "Ajanlar paralel, kararlar insanda",
+      text: "Ajanlar paralel yazar, test eder ve ölçer; performans hedefleri, mimari ve yayın kararı bende. Her kararın nedeni depoda yazılıdır.",
     },
     {
       title: "Her sürüm üç sistemde denetlenir",

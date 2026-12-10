@@ -10,7 +10,7 @@ const mobile: Capability = {
     title: "Mobile app development",
     slogan: "iOS, Android and web from one core.",
     summary:
-      "I build iOS and Android apps with Expo and React Native; the same core powers a Next.js web version. Business rules are written once, so all three platforms behave the same. Store release and updates are part of the work.",
+      "I build iOS and Android apps, and the same core powers the web version. AI agents build screens and business rules in parallel, while architecture and the approval of every release stay with me. Rules are written once, so all three platforms behave the same.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -51,8 +51,8 @@ const mobile: Capability = {
       text: "Row locks, conditional updates and idempotency keys keep data intact even when the same action arrives twice.",
     },
     {
-      title: "Checked in the simulator and on devices",
-      text: "Every screen is verified with screenshots in the web preview and the iOS simulator; notifications are tried on real hardware.",
+      title: "Agents build, I approve the screen",
+      text: "Agents work from each package's rules document; every screen is verified with screenshots in the simulator, notifications are tried on real devices, and the merge call is mine.",
     },
     {
       title: "Release with a single push",

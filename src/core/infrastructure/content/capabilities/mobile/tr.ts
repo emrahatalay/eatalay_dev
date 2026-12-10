@@ -10,7 +10,7 @@ const mobile: Capability = {
     title: "Mobil uygulama geliştirme",
     slogan: "Tek çekirdekten iOS, Android ve web.",
     summary:
-      "Expo ve React Native ile iOS ve Android uygulamaları geliştiriyorum; aynı çekirdek Next.js ile web sürümünü de besler. İş kuralları bir kez yazılır, üç platform aynı davranır. Mağaza yayını ve güncellemeler sürecin parçası.",
+      "iOS ve Android uygulamaları geliştiriyorum; aynı çekirdek web sürümünü de besler. Yapay zeka ajanları ekranları ve iş kurallarını paralel üretir, mimari ve her yayının onayı bende kalır. İş kuralları bir kez yazılır, üç platform aynı davranır.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -51,8 +51,8 @@ const mobile: Capability = {
       text: "Satır kilidi, koşullu güncelleme ve tekrar anahtarı sayesinde aynı işlem iki kez gelse de veri bozulmaz.",
     },
     {
-      title: "Simülatörde ve cihazda doğrulama",
-      text: "Her ekran web önizlemede ve iOS simülatöründe görüntüyle kontrol edilir; bildirimler gerçek cihazda denenir.",
+      title: "Ajan üretir, ekranı ben onaylarım",
+      text: "Ajanlar her paketin kural belgesini okuyarak çalışır; her ekran simülatörde görüntüyle doğrulanır, bildirimler gerçek cihazda denenir ve birleştirme kararı bende.",
     },
     {
       title: "Tek gönderimle yayın",

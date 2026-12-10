@@ -10,7 +10,7 @@ const game: Capability = {
     title: "Unity ile mobil oyun geliştirme",
     slogan: "Prototipten mağazaya.",
     summary:
-      "Unity 6 ve C# ile mobil oyun geliştiriyorum: oyun döngüsü, zorluk ve ekonomi dengesi, içerik üretimi ve mağaza hazırlığı. Mimari, yeni içerik eklemek için kod yazmayı gerektirmeyecek şekilde kurulur.",
+      "Mobil oyunu prototipten mağazaya taşıyorum: oyun döngüsü, zorluk ve ekonomi dengesi, içerik üretimi. Yapay zeka ajanları kodu, içeriği ve sesleri üretir; oyunun hissi ve denge kararları bende kalır. Mimari, yeni içerik için kod yazmayı gerektirmez.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -51,8 +51,8 @@ const game: Capability = {
       text: "Editör araçları prefab'ları, tanım dosyalarını, çeviri tablosunu ve sahneyi baştan üretir; elle kurulan sahne kalmaz.",
     },
     {
-      title: "Çalıştığı görülmeden bitmez",
-      text: "Unity komut satırından sürülür: derleme, Play modu, ekran görüntüsü ve konsol kontrolü her değişiklikte yapılır.",
+      title: "Ajanlar oynatır, karar bende",
+      text: "Ajanlar Unity'yi komut satırından sürer: derler, Play modunda dener, ekran görüntüsü alır. Oyunun hissi ve denge ayarı insan kararıyla kesinleşir.",
     },
     {
       title: "Adil zorluk kuralı",

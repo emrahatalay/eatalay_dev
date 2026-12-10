@@ -10,7 +10,7 @@ const game: Capability = {
     title: "Mobile game development with Unity",
     slogan: "From prototype to the store.",
     summary:
-      "I build mobile games with Unity 6 and C#: the game loop, difficulty and economy balance, content production and store readiness. The architecture is set up so that adding new content does not require writing code.",
+      "I take mobile games from prototype to the store: game loop, difficulty and economy balance, content production. AI agents produce code, content and sound, while the feel of the game and balance decisions stay with me. The architecture lets new content land without new code.",
     visual: { kind: "project" },
   },
   deliverables: [
@@ -51,8 +51,8 @@ const game: Capability = {
       text: "Editor tools regenerate prefabs, definition assets, the translation table and the scene, so no hand-built scene is left behind.",
     },
     {
-      title: "Not done until seen running",
-      text: "Unity is driven from the command line: build, Play mode, screenshot and console check on every change.",
+      title: "Agents play it, I decide",
+      text: "Agents drive Unity from the command line: build, run Play mode, take screenshots. How the game feels and how it is balanced is settled by a person.",
     },
     {
       title: "A fairness rule for difficulty",
