@@ -24,7 +24,7 @@ jobs:
       KOK: /srv/eatalay
       PORT: 3030
       # Sağlık kontrolünde 200 dönmesi gereken adresler (Türkçe kökte, İngilizce /en altında).
-      YOLLAR: / /en /tr/opengraph-image /en/opengraph-image /robots.txt /sitemap.xml /manifest.webmanifest /icon.svg /images/profile.jpg
+      YOLLAR: / /en /yetkinlikler /en/capabilities /yetkinlikler/mobil-uygulama-gelistirme /tr/yetkinlikler/opengraph-image /tr/opengraph-image /en/opengraph-image /robots.txt /sitemap.xml /manifest.webmanifest /icon.svg /images/profile.jpg
     steps:
       - name: Sırlar var mı
         id: sir

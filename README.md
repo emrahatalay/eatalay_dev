@@ -72,20 +72,21 @@ The code follows Clean Architecture, and dependencies only point inward. The UI 
 ```
 src/
 ├── core/                     # framework-free logic
-│   ├── domain/               # entities, locales, repository ports (interfaces)
-│   ├── application/          # use cases: GetHomePage, GetSiteMetadata
+│   ├── domain/               # entities, locales, repository ports, capability rules
+│   ├── application/          # use cases: GetHomePage, GetCapabilityPage, GetSiteMetadata…
 │   ├── infrastructure/       # StaticContentRepository + typed content per locale
 │   └── di/container.ts       # composition root, the only place adapters are wired
 ├── presentation/             # UI
 │   ├── components/
 │   │   ├── atoms/            # ButtonLink, Chip, Logo, Icon, Tag, Monogram…
 │   │   ├── molecules/        # RichHeadline, NavLinks, ThemeToggle, FaqItem, ServiceVisual…
-│   │   ├── organisms/        # Hero, About, Work, ServiceCard, Faq, SiteFooter…
-│   │   └── templates/        # PageShell, HomeTemplate, StatusScreen
+│   │   ├── organisms/        # Hero, About, ServiceCard, Capability*, Faq, SiteFooter…
+│   │   └── templates/        # PageShell, HomeTemplate, CapabilityTemplate, StatusScreen…
 │   ├── seo/                  # metadata and JSON-LD builders (pure functions)
 │   ├── styles/               # global tokens (light and dark) and base styles
 │   └── fonts/, theme/
-├── app/                      # Next.js routes, OG image, sitemap, robots, manifest
+├── app/                      # Next.js routes, OG images, sitemap, robots, manifest;
+│                             # capability pages: [locale]/yetkinlikler (tr), [locale]/capabilities (en)
 ├── i18n/                     # next-intl routing and request config
 └── shared/                   # site config, small utilities
 content/messages/             # UI strings: tr.json, en.json
