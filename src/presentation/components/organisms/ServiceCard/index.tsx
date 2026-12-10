@@ -3,6 +3,7 @@ import type { Service } from "@/core/domain/entities";
 import { isLocale, DEFAULT_LOCALE } from "@/core/domain/locale";
 import { SerifAccent } from "@/presentation/components/atoms/SerifAccent";
 import { Tag } from "@/presentation/components/atoms/Tag";
+import { VisuallyHidden } from "@/presentation/components/atoms/VisuallyHidden";
 import { AgentCursor } from "@/presentation/components/molecules/AgentCursor";
 import { ServiceVisual } from "@/presentation/components/molecules/ServiceVisual";
 import { projectPath } from "@/shared/config/site";
@@ -19,9 +20,12 @@ export interface CardAgent {
 export function ServiceCard({
   service,
   agents = [],
+  details,
 }: {
   readonly service: Service;
   readonly agents?: readonly CardAgent[];
+  /** Link to the capability page that covers this service in depth. */
+  readonly details?: { readonly href: string; readonly label: string };
 }) {
   const titleId = `service-${service.id}`;
   const rawLocale = useLocale();
@@ -37,6 +41,13 @@ export function ServiceCard({
         {service.showcase && (
           <a href={projectPath(locale, service.showcase.projectSlug)} className={styles.showcase} data-agent-target="">
             {service.showcase.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        {details && (
+          <a href={details.href} className={styles.details} data-agent-target="">
+            {details.label}
+            <VisuallyHidden>: {service.shortTitle}</VisuallyHidden>
             <span aria-hidden="true">→</span>
           </a>
         )}

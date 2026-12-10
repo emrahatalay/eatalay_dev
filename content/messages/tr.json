@@ -53,7 +53,9 @@
     "eyebrow": "Hizmetler",
     "title": "Fikirden yayına, uçtan uca ürün geliştirme",
     "lead": "Web sitesi ve web uygulaması, mobil uygulama, mobil oyun ve yapay zeka otomasyonu. Hepsi tek elden, uçtan uca tasarlanarak ve yapay zeka ajanlarıyla hızlanan bir süreçle.",
-    "agentsLive": "{count} ajan şu an çalışıyor"
+    "agentsLive": "{count} ajan şu an çalışıyor",
+    "details": "Ayrıntılar",
+    "all": "Tüm yetkinlikler"
   },
   "Portfolio": {
     "eyebrow": "Seçilmiş işler",
@@ -111,7 +113,8 @@
     "location": "Konum",
     "rights": "Tüm hakları saklıdır.",
     "live": "Yayında",
-    "crafted": "Yapay zekayla üretildi, insan elinden geçti"
+    "crafted": "Yapay zekayla üretildi, insan elinden geçti",
+    "allCapabilities": "Tüm yetkinlikler"
   },
   "NotFound": {
     "title": "Sayfa bulunamadı",
@@ -145,7 +148,8 @@
     "done": "Yapıldı",
     "next": "Sırada",
     "ctaEyebrow": "Birlikte yapalım",
-    "ctaPrimary": "Görüşme ayarla"
+    "ctaPrimary": "Görüşme ayarla",
+    "capability": "Bu projenin öne çıkardığı yetkinlik:"
   },
   "Capabilities": {
     "count": "{areas} alan · {products} ürün"

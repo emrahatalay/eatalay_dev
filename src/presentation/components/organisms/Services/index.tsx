@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
-import type { Service, SharedProcess } from "@/core/domain/entities";
+import type { CapabilityId, Service, SharedProcess } from "@/core/domain/entities";
+import { ButtonLink } from "@/presentation/components/atoms/ButtonLink";
 import { Chip } from "@/presentation/components/atoms/Chip";
 import { DisplayHeading } from "@/presentation/components/atoms/DisplayHeading";
 import { type CardAgent, ServiceCard } from "../ServiceCard";
@@ -23,11 +24,21 @@ const ROSTER = [CODE, TEST, DESIGN, REVIEW] as const;
 export function Services({
   services,
   process,
+  capabilityHrefs,
+  allHref,
 }: {
   readonly services: readonly Service[];
   readonly process: SharedProcess;
+  /** Each service's capability page, keyed by the capability it maps to. */
+  readonly capabilityHrefs: Partial<Record<CapabilityId, string>>;
+  /** The capability listing. */
+  readonly allHref: string;
 }) {
   const t = useTranslations("Services");
+  const detailsFor = (service: Service) => {
+    const href = service.capabilityId && capabilityHrefs[service.capabilityId];
+    return href ? { href, label: t("details") } : undefined;
+  };
 
   return (
     <section className={styles.services} id="services" aria-labelledby="services-title">
@@ -54,9 +65,19 @@ export function Services({
       </div>
       <div className={styles.stack}>
         {services.map((service, i) => (
-          <ServiceCard key={service.id} service={service} agents={TEAMS[i % TEAMS.length]} />
+          <ServiceCard
+            key={service.id}
+            service={service}
+            agents={TEAMS[i % TEAMS.length]}
+            details={detailsFor(service)}
+          />
         ))}
         <ServiceCard service={process} agents={[REVIEW, TEST]} />
+      </div>
+      <div className={styles.all}>
+        <ButtonLink href={allHref} variant="light" withArrow>
+          {t("all")}
+        </ButtonLink>
       </div>
     </section>
   );

@@ -7,7 +7,8 @@ import { PortfolioHero } from "@/presentation/components/organisms/PortfolioHero
 import { SiteFooter } from "@/presentation/components/organisms/SiteFooter";
 import { SiteHeader } from "@/presentation/components/organisms/SiteHeader";
 import { toProjectCard } from "@/presentation/view-models/project-card";
-import { homeSection, localePath, portfolioPath } from "@/shared/config/site";
+import { toCapabilityLinks } from "@/presentation/view-models/capability-links";
+import { capabilitiesPath, homeSection, localePath, portfolioPath } from "@/shared/config/site";
 import { foldForSearch } from "@/shared/lib/search";
 import { PageShell } from "../PageShell";
 
@@ -17,20 +18,20 @@ const KINDS: readonly ProjectKind[] = ["game", "app", "web", "automation"];
 export function PortfolioTemplate({ page }: { readonly page: PortfolioPage }) {
   const t = useTranslations();
   const tp = useTranslations("Portfolio");
-  const { profile, content, services, projects, locale } = page;
+  const { profile, content, capabilities, projects, locale } = page;
   const home = localePath(locale);
 
   const navItems: NavItem[] = [
     { href: "#top", label: t("Nav.portfolio") },
     { href: home, label: t("Nav.home") },
-    { href: homeSection(locale, "services"), label: t("Nav.services") },
+    { href: capabilitiesPath(locale), label: t("Nav.services") },
     { href: homeSection(locale, "faq"), label: t("Nav.faq") },
   ];
   const cta: NavItem = { href: homeSection(locale, "contact"), label: t("Nav.cta") };
   const footerLinks: NavItem[] = [
     { href: home, label: t("Nav.home") },
     { href: homeSection(locale, "about"), label: t("Nav.about") },
-    { href: homeSection(locale, "services"), label: t("Nav.services") },
+    { href: capabilitiesPath(locale), label: t("Nav.services") },
     { href: portfolioPath(locale), label: t("Nav.portfolio") },
     { href: homeSection(locale, "faq"), label: t("Nav.faq") },
   ];
@@ -101,8 +102,8 @@ export function PortfolioTemplate({ page }: { readonly page: PortfolioPage }) {
         profile={profile}
         blurb={content.footerBlurb}
         links={footerLinks}
-        services={services}
-        servicesHref={homeSection(locale, "services")}
+        capabilities={toCapabilityLinks(capabilities, locale)}
+        capabilitiesHref={capabilitiesPath(locale)}
         logoHref={home}
       />
     </PageShell>

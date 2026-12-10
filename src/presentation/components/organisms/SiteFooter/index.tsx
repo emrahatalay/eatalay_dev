@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import type { Profile, Service } from "@/core/domain/entities";
+import type { Profile } from "@/core/domain/entities";
 import { Logo } from "@/presentation/components/atoms/Logo";
 import { CodeField } from "@/presentation/components/molecules/CodeField";
 import type { NavItem } from "@/presentation/components/molecules/NavLinks";
@@ -11,13 +11,14 @@ export interface SiteFooterProps {
   readonly profile: Profile;
   readonly blurb: string;
   readonly links: readonly NavItem[];
-  readonly services: readonly Service[];
-  /** Link to the services section; in-page by default. */
-  readonly servicesHref?: string;
+  /** One link per capability page. */
+  readonly capabilities: readonly NavItem[];
+  /** The capability listing, closing the list. */
+  readonly capabilitiesHref: string;
   readonly logoHref?: string;
 }
 
-export function SiteFooter({ profile, blurb, links, services, servicesHref = "#services", logoHref }: SiteFooterProps) {
+export function SiteFooter({ profile, blurb, links, capabilities, capabilitiesHref, logoHref }: SiteFooterProps) {
   const t = useTranslations("Footer");
   const year = new Date().getFullYear();
   const github = profile.socials.find((s) => s.network === "github");
@@ -46,16 +47,21 @@ export function SiteFooter({ profile, blurb, links, services, servicesHref = "#s
           </ul>
         </nav>
 
-        <div>
-          <h2 className={styles.heading}>{t("services")}</h2>
+        <nav aria-labelledby="footer-capabilities">
+          <h2 id="footer-capabilities" className={styles.heading}>
+            {t("services")}
+          </h2>
           <ul className={styles.list}>
-            {services.map((s) => (
-              <li key={s.id}>
-                <a href={servicesHref}>{s.shortTitle}</a>
+            {capabilities.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
               </li>
             ))}
+            <li>
+              <a href={capabilitiesHref}>{t("allCapabilities")} →</a>
+            </li>
           </ul>
-        </div>
+        </nav>
 
         <address className={styles.contact}>
           <h2 className={styles.heading}>{t("email")}</h2>

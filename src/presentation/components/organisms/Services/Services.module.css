@@ -106,3 +106,9 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, #22c55e 22%, transparent);
   animation: blink 1.6s ease-in-out infinite;
 }
+
+.all {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}

@@ -8,13 +8,14 @@ import { SiteFooter } from "@/presentation/components/organisms/SiteFooter";
 import { SiteHeader } from "@/presentation/components/organisms/SiteHeader";
 import { capabilitiesPath, homeSection, localePath, portfolioPath } from "@/shared/config/site";
 import { toCapabilityGridItems } from "../CapabilityTemplate";
+import { toCapabilityLinks } from "@/presentation/view-models/capability-links";
 import { PageShell } from "../PageShell";
 import styles from "./CapabilitiesTemplate.module.css";
 
 /** Lays out the capability listing from the read model. No data fetching here. */
 export function CapabilitiesTemplate({ page }: { readonly page: CapabilitiesPage }) {
   const t = useTranslations();
-  const { profile, content, services, capabilities, projects, locale, page: shared } = page;
+  const { profile, content, capabilities, projects, locale, page: shared } = page;
   const home = localePath(locale);
 
   const navItems: NavItem[] = [
@@ -61,8 +62,8 @@ export function CapabilitiesTemplate({ page }: { readonly page: CapabilitiesPage
         profile={profile}
         blurb={content.footerBlurb}
         links={footerLinks}
-        services={services}
-        servicesHref={homeSection(locale, "services")}
+        capabilities={toCapabilityLinks(capabilities, locale)}
+        capabilitiesHref={capabilitiesPath(locale)}
         logoHref={home}
       />
     </PageShell>

@@ -7,10 +7,12 @@ export interface ProjectCtaProps {
   readonly cta: Cta;
   readonly contactHref: string;
   readonly link: ProjectLink;
+  /** The capability page this project proves, if any. */
+  readonly capability?: { readonly href: string; readonly label: string };
 }
 
 /** Closing call to action: book a call or open the project. */
-export function ProjectCta({ cta, contactHref, link }: ProjectCtaProps) {
+export function ProjectCta({ cta, contactHref, link, capability }: ProjectCtaProps) {
   const t = useTranslations("Project");
 
   return (
@@ -29,6 +31,11 @@ export function ProjectCta({ cta, contactHref, link }: ProjectCtaProps) {
           {link.label}
         </ButtonLink>
       </div>
+      {capability && (
+        <p className={styles.capability}>
+          {t("capability")} <a href={capability.href}>{capability.label} →</a>
+        </p>
+      )}
     </section>
   );
 }

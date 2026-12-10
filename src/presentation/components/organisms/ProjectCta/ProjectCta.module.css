@@ -68,3 +68,20 @@
     border-radius: var(--radius-md);
   }
 }
+
+.capability {
+  position: relative;
+  margin-top: 26px;
+  font-size: 14.5px;
+  color: rgba(var(--on-night-rgb), 0.72);
+}
+
+.capability a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--on-night);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

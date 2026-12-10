@@ -125,6 +125,30 @@
   transform: translateX(4px);
 }
 
+/* Quieter than the showcase button: a text link to the capability page. */
+.details {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  text-underline-offset: 4px;
+}
+
+.details > span[aria-hidden] {
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.details:hover > span[aria-hidden] {
+  transform: translateX(4px);
+}
+
 /* The part an agent is working on: a selection box in its colour, like a shared design file. */
 .card [data-agent-target] {
   border-radius: 10px;

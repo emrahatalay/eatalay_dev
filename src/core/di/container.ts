@@ -4,7 +4,6 @@ import { GetHomePage } from "../application/use-cases/get-home-page";
 import { GetPortfolioPage } from "../application/use-cases/get-portfolio-page";
 import { GetProjectPage, ListProjectSlugs } from "../application/use-cases/get-project-page";
 import { GetSiteMetadata } from "../application/use-cases/get-site-metadata";
-import { primaryCapabilityFor } from "../domain/capability-rules";
 import type { Locale } from "../domain/locale";
 import { StaticContentRepository } from "../infrastructure/repositories/static-content-repository";
 
@@ -24,6 +23,7 @@ const getHomePage = new GetHomePage({
   faqs: contentRepository,
   testimonials: contentRepository,
   projects: contentRepository,
+  capabilities: contentRepository,
 });
 
 const getProjectPage = new GetProjectPage({
@@ -31,6 +31,7 @@ const getProjectPage = new GetProjectPage({
   pages: contentRepository,
   services: contentRepository,
   projects: contentRepository,
+  capabilities: contentRepository,
 });
 
 const getPortfolioPage = new GetPortfolioPage({
@@ -38,6 +39,7 @@ const getPortfolioPage = new GetPortfolioPage({
   pages: contentRepository,
   services: contentRepository,
   projects: contentRepository,
+  capabilities: contentRepository,
 });
 
 const listProjectSlugs = new ListProjectSlugs(contentRepository);
@@ -69,6 +71,3 @@ export const loadCapabilityPage = cache((locale: Locale, slug: string) => getCap
 export const loadCapabilitiesPage = cache((locale: Locale) => getCapabilitiesPage.execute(locale));
 export const loadCapabilitySlugs = cache((locale: Locale) => listCapabilitySlugs.execute(locale));
 export const loadCapabilities = cache((locale: Locale) => contentRepository.getCapabilities(locale));
-export const loadPrimaryCapability = cache(async (locale: Locale, projectSlug: string) =>
-  primaryCapabilityFor(projectSlug, await contentRepository.getCapabilities(locale)),
-);

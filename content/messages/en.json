@@ -53,7 +53,9 @@
     "eyebrow": "Services",
     "title": "From idea to launch, end to end",
     "lead": "Websites and web apps, mobile apps, mobile games and AI automation. All from one developer, designed end to end, with a workflow sped up by AI agents.",
-    "agentsLive": "{count} agents at work right now"
+    "agentsLive": "{count} agents at work right now",
+    "details": "Details",
+    "all": "All capabilities"
   },
   "Portfolio": {
     "eyebrow": "Selected work",
@@ -111,7 +113,8 @@
     "location": "Location",
     "rights": "All rights reserved.",
     "live": "Live",
-    "crafted": "Built with AI, finished by a human"
+    "crafted": "Built with AI, finished by a human",
+    "allCapabilities": "All capabilities"
   },
   "NotFound": {
     "title": "Page not found",
@@ -145,7 +148,8 @@
     "done": "Done",
     "next": "Up next",
     "ctaEyebrow": "Let's build one",
-    "ctaPrimary": "Book a call"
+    "ctaPrimary": "Book a call",
+    "capability": "The capability this project shows:"
   },
   "Capabilities": {
     "count": "{areas} areas · {products} products"

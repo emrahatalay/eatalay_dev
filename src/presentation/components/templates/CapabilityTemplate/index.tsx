@@ -16,6 +16,7 @@ import { SiteHeader } from "@/presentation/components/organisms/SiteHeader";
 import { paletteStyle } from "@/presentation/theme/project-palette";
 import { toProjectCard } from "@/presentation/view-models/project-card";
 import { capabilitiesPath, capabilityPath, homeSection, localePath, portfolioPath, projectPath } from "@/shared/config/site";
+import { toCapabilityLinks } from "@/presentation/view-models/capability-links";
 import { PageShell } from "../PageShell";
 
 /** Card data for linking to capability pages. */
@@ -33,7 +34,7 @@ export function toCapabilityGridItems(capabilities: readonly Capability[], local
 export function CapabilityTemplate({ page }: { readonly page: CapabilityPage }) {
   const t = useTranslations();
   const tp = useTranslations("Portfolio");
-  const { profile, content, services, capability, proof, others, slugs, locale, page: shared } = page;
+  const { profile, content, capabilities, capability, proof, others, slugs, locale, page: shared } = page;
   const { labels } = shared;
   const home = localePath(locale);
   const lead = proof[0]!.project;
@@ -105,8 +106,8 @@ export function CapabilityTemplate({ page }: { readonly page: CapabilityPage }) 
         profile={profile}
         blurb={content.footerBlurb}
         links={footerLinks}
-        services={services}
-        servicesHref={homeSection(locale, "services")}
+        capabilities={toCapabilityLinks(capabilities, locale)}
+        capabilitiesHref={capabilitiesPath(locale)}
         logoHref={home}
       />
     </PageShell>

@@ -12,7 +12,8 @@ import { SiteFooter } from "@/presentation/components/organisms/SiteFooter";
 import { SiteHeader } from "@/presentation/components/organisms/SiteHeader";
 import { Testimonials } from "@/presentation/components/organisms/Testimonials";
 import { toProjectCard } from "@/presentation/view-models/project-card";
-import { portfolioPath } from "@/shared/config/site";
+import { toCapabilityLinks } from "@/presentation/view-models/capability-links";
+import { capabilitiesPath, capabilityPath, portfolioPath } from "@/shared/config/site";
 import { PageShell } from "../PageShell";
 
 /** How many of the newest projects the home page previews; the rest are on the portfolio page. */
@@ -22,7 +23,7 @@ const PREVIEW_COUNT = 3;
 export function HomeTemplate({ page }: { readonly page: HomePage }) {
   const t = useTranslations("Nav");
   const tp = useTranslations("Portfolio");
-  const { profile, content, services, faqs, testimonials, projects, locale } = page;
+  const { profile, content, services, capabilities, faqs, testimonials, projects, locale } = page;
 
   const navItems: NavItem[] = [
     { href: "#top", label: t("home") },
@@ -52,7 +53,12 @@ export function HomeTemplate({ page }: { readonly page: HomePage }) {
       />
       <main id="main" tabIndex={-1}>
         <About content={content.about} profile={profile} />
-        <Services services={services} process={content.process} />
+        <Services
+          services={services}
+          process={content.process}
+          capabilityHrefs={Object.fromEntries(capabilities.map((c) => [c.id, capabilityPath(locale, c.slug)]))}
+          allHref={capabilitiesPath(locale)}
+        />
         {projects.length > 0 && (
           <PortfolioPreview cards={previewCards} total={projects.length} href={portfolioPath(locale)} />
         )}
@@ -60,7 +66,13 @@ export function HomeTemplate({ page }: { readonly page: HomePage }) {
         <Faq intro={content.faq} items={faqs} />
         <Contact content={content.contact} profile={profile} />
       </main>
-      <SiteFooter profile={profile} blurb={content.footerBlurb} links={navItems} services={services} />
+      <SiteFooter
+        profile={profile}
+        blurb={content.footerBlurb}
+        links={navItems}
+        capabilities={toCapabilityLinks(capabilities, locale)}
+        capabilitiesHref={capabilitiesPath(locale)}
+      />
     </PageShell>
   );
 }

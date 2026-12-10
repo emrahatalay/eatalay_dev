@@ -13,14 +13,22 @@ import { ProjectStory } from "@/presentation/components/organisms/ProjectStory";
 import { ProjectWorkflow } from "@/presentation/components/organisms/ProjectWorkflow";
 import { SiteFooter } from "@/presentation/components/organisms/SiteFooter";
 import { SiteHeader } from "@/presentation/components/organisms/SiteHeader";
-import { homeSection, localePath, portfolioPath, projectPath } from "@/shared/config/site";
+import { toCapabilityLinks } from "@/presentation/view-models/capability-links";
+import {
+  capabilitiesPath,
+  capabilityPath,
+  homeSection,
+  localePath,
+  portfolioPath,
+  projectPath,
+} from "@/shared/config/site";
 import { paletteStyle } from "@/presentation/theme/project-palette";
 import { PageShell } from "../PageShell";
 
 /** Lays out a project case study from the read model. No data fetching here. */
 export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
   const t = useTranslations();
-  const { profile, content, services, project, locale } = page;
+  const { profile, content, capabilities, project, primaryCapability, locale } = page;
   const home = localePath(locale);
   const frame = { device: project.device, url: project.displayUrl };
 
@@ -36,7 +44,7 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
   const footerLinks: NavItem[] = [
     { href: home, label: t("Nav.home") },
     { href: homeSection(locale, "about"), label: t("Nav.about") },
-    { href: homeSection(locale, "services"), label: t("Nav.services") },
+    { href: capabilitiesPath(locale), label: t("Nav.services") },
     { href: portfolioPath(locale), label: t("Nav.portfolio") },
     { href: homeSection(locale, "faq"), label: t("Nav.faq") },
   ];
@@ -65,14 +73,23 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
         <ProjectArchitecture architecture={project.architecture} />
         <ProjectWorkflow workflow={project.workflow} />
         <ProjectRoadmap roadmap={project.roadmap} />
-        <ProjectCta cta={project.cta} contactHref={contactHref} link={project.link} />
+        <ProjectCta
+          cta={project.cta}
+          contactHref={contactHref}
+          link={project.link}
+          capability={
+            primaryCapability
+              ? { href: capabilityPath(locale, primaryCapability.slug), label: primaryCapability.hero.title }
+              : undefined
+          }
+        />
       </main>
       <SiteFooter
         profile={profile}
         blurb={content.footerBlurb}
         links={footerLinks}
-        services={services}
-        servicesHref={homeSection(locale, "services")}
+        capabilities={toCapabilityLinks(capabilities, locale)}
+        capabilitiesHref={capabilitiesPath(locale)}
         logoHref={home}
       />
     </PageShell>

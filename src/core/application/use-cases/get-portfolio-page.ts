@@ -1,6 +1,7 @@
-import type { PageContent, Profile, Project, Service } from "../../domain/entities";
+import type { Capability, PageContent, Profile, Project, Service } from "../../domain/entities";
 import type { Locale } from "../../domain/locale";
 import type {
+  CapabilityRepository,
   PageContentRepository,
   ProfileRepository,
   ProjectRepository,
@@ -18,6 +19,8 @@ export interface PortfolioPage {
   readonly profile: Profile;
   readonly content: PageContent;
   readonly services: readonly Service[];
+  /** For links to the capability pages. */
+  readonly capabilities: readonly Capability[];
   /** Every project, newest first. */
   readonly projects: readonly Project[];
 }
@@ -27,6 +30,7 @@ export interface GetPortfolioPageDeps {
   readonly pages: PageContentRepository;
   readonly services: ServiceRepository;
   readonly projects: ProjectRepository;
+  readonly capabilities: CapabilityRepository;
 }
 
 /** Single responsibility: compose the portfolio listing for a locale. */
@@ -34,15 +38,23 @@ export class GetPortfolioPage {
   constructor(private readonly deps: GetPortfolioPageDeps) {}
 
   async execute(locale: Locale): Promise<PortfolioPage> {
-    const { profiles, pages, services, projects } = this.deps;
+    const { profiles, pages, services, projects, capabilities } = this.deps;
 
-    const [profile, content, serviceList, projectList] = await Promise.all([
+    const [profile, content, serviceList, projectList, capabilityList] = await Promise.all([
       profiles.getProfile(locale),
       pages.getPageContent(locale),
       services.getServices(locale),
       projects.getProjects(locale),
+      capabilities.getCapabilities(locale),
     ]);
 
-    return { locale, profile, content, services: serviceList, projects: byNewest(projectList) };
+    return {
+      locale,
+      profile,
+      content,
+      services: serviceList,
+      capabilities: capabilityList,
+      projects: byNewest(projectList),
+    };
   }
 }
