@@ -2,6 +2,11 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/core/domain/locale";
 
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://eatalay.dev";
 
+/** An unset or blank environment variable counts as missing. */
+function env(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
+}
+
 export const siteConfig = {
   url: rawUrl.replace(/\/$/, ""),
   name: "eatalay.dev",
@@ -10,6 +15,14 @@ export const siteConfig = {
   /** Brand colours (globals.css): the accent and the dark header/hero surface. */
   brand: { accent: "#F05A1A", night: "#0E0E0F" },
   ogLocale: { tr: "tr_TR", en: "en_US" } satisfies Record<Locale, string>,
+  /** Cloudflare Web Analytics site token (public, ends up in the page). Counted only in production builds. */
+  analyticsToken: process.env.NODE_ENV === "production" ? env(process.env.NEXT_PUBLIC_CF_BEACON_TOKEN) : undefined,
+  /** Ownership meta tags for search consoles; each is optional. */
+  verification: {
+    google: env(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
+    bing: env(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION),
+    yandex: env(process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION),
+  },
 } as const;
 
 /** Public path of a locale's home page ("as-needed" prefix: default locale has none). */

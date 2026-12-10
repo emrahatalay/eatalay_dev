@@ -61,6 +61,13 @@ jobs:
 
       - name: Derle ve paketle
         if: steps.sir.outputs.var == 'true'
+        # NEXT_PUBLIC_* değerleri derlemede sayfaya gömülür. Hepsi herkese açık değerlerdir; depo değişkeni (vars) olarak tutulur.
+        # Boş bırakılan atlanır: analitik betiği ya da ilgili doğrulama etiketi sayfaya hiç eklenmez.
+        env:
+          NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          NEXT_PUBLIC_YANDEX_SITE_VERIFICATION: ${{ vars.YANDEX_SITE_VERIFICATION }}
         run: |
           bun run build
           # standalone çıktısı .next/static ve public/'i içermez; elle kopyalanır.

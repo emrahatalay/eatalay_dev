@@ -58,6 +58,12 @@ bun dev           # http://localhost:3000
 | Variable               | Required | Default               | Used for                                   |
 | ---------------------- | -------- | --------------------- | ------------------------------------------ |
 | `NEXT_PUBLIC_SITE_URL` | No       | `https://eatalay.dev` | Canonical URLs, hreflang, sitemap, OG tags |
+| `NEXT_PUBLIC_CF_BEACON_TOKEN` | No | — | Cloudflare Web Analytics (cookieless visitors and page views; production builds only) |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | No | — | Google Search Console ownership meta tag |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | No | — | Bing Webmaster Tools ownership meta tag (`msvalidate.01`) |
+| `NEXT_PUBLIC_YANDEX_SITE_VERIFICATION` | No | — | Yandex Webmaster ownership meta tag |
+
+The deploy workflow reads these from the repository variables `CF_BEACON_TOKEN`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and `YANDEX_SITE_VERIFICATION` (Settings → Secrets and variables → Actions → Variables). They are public values and end up in the page; an unset one is simply left out.
 
 ## Architecture
 

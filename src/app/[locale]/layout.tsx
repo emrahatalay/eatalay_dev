@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing";
+import { AnalyticsBeacon } from "@/presentation/components/atoms/AnalyticsBeacon";
 import { archivo, instrumentSerif } from "@/presentation/fonts";
 import "@/presentation/styles/globals.css";
 import { themeInitScript } from "@/presentation/theme/theme-script";
@@ -25,6 +26,11 @@ export const metadata: Metadata = {
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
   },
   appleWebApp: { capable: true, title: "eatalay.dev", statusBarStyle: "default" },
+  verification: {
+    google: siteConfig.verification.google,
+    yandex: siteConfig.verification.yandex,
+    ...(siteConfig.verification.bing ? { other: { "msvalidate.01": siteConfig.verification.bing } } : {}),
+  },
 };
 
 export const viewport: Viewport = {
@@ -63,7 +69,10 @@ export default async function LocaleLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <AnalyticsBeacon token={siteConfig.analyticsToken} />
+      </body>
     </html>
   );
 }
