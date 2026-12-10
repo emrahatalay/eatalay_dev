@@ -1,7 +1,8 @@
+import type { CapabilitiesPage, CapabilityPage } from "@/core/application/use-cases/get-capability-page";
 import type { SiteMetadata } from "@/core/application/use-cases/get-site-metadata";
 import type { PortfolioPage } from "@/core/application/use-cases/get-portfolio-page";
 import type { ProjectPage } from "@/core/application/use-cases/get-project-page";
-import { absoluteUrl, localePath, portfolioPath, projectPath, siteConfig } from "@/shared/config/site";
+import { absoluteUrl, capabilitiesPath, capabilityPath, localePath, portfolioPath, projectPath, siteConfig } from "@/shared/config/site";
 
 /** schema.org graph: who the site is about, the site itself, and the FAQ. */
 export function buildStructuredData({ locale, seo, profile, faqs }: SiteMetadata) {
@@ -159,6 +160,98 @@ export function buildProjectStructuredData(page: ProjectPage, portfolioLabel: st
           { "@type": "ListItem", position: 1, name: profile.name, item: homeUrl },
           { "@type": "ListItem", position: 2, name: portfolioLabel, item: absoluteUrl(portfolioPath(locale)) },
           { "@type": "ListItem", position: 3, name: project.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** Where the work is offered: Türkiye in person and remotely, worldwide in English. */
+const AREA_SERVED = [
+  { "@type": "Country", name: "Türkiye" },
+  { "@type": "Place", name: "Worldwide (remote)" },
+];
+
+/** schema.org graph for a capability page: the service, its FAQ and a breadcrumb. */
+export function buildCapabilityStructuredData({ locale, profile, capability, proof, page }: CapabilityPage) {
+  const pageUrl = absoluteUrl(capabilityPath(locale, capability.slug));
+  const listUrl = absoluteUrl(capabilitiesPath(locale));
+  const personId = `${siteConfig.url}/#person`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: capability.hero.title,
+        serviceType: `${capability.title.lead} ${capability.title.accent}`,
+        description: capability.seo.description,
+        url: pageUrl,
+        inLanguage: locale,
+        provider: { "@id": personId, "@type": "Person", name: profile.name, url: siteConfig.url },
+        areaServed: AREA_SERVED,
+        availableChannel: { "@type": "ServiceChannel", serviceUrl: `${pageUrl}#contact` },
+        isRelatedTo: proof.map(({ project }) => ({
+          "@type": project.schema.type,
+          name: project.name,
+          url: absoluteUrl(projectPath(locale, project.slug)),
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        inLanguage: locale,
+        mainEntity: capability.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: profile.name, item: absoluteUrl(localePath(locale)) },
+          { "@type": "ListItem", position: 2, name: page.hero.eyebrow, item: listUrl },
+          { "@type": "ListItem", position: 3, name: capability.shortTitle, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/** schema.org graph for the capability listing: a collection of the six services and a breadcrumb. */
+export function buildCapabilitiesStructuredData({ locale, profile, capabilities, page }: CapabilitiesPage) {
+  const pageUrl = absoluteUrl(capabilitiesPath(locale));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.seo.title,
+        description: page.seo.description,
+        inLanguage: locale,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+        author: { "@id": `${siteConfig.url}/#person` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: capabilities.length,
+          itemListElement: capabilities.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.hero.title,
+            url: absoluteUrl(capabilityPath(locale, c.slug)),
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: profile.name, item: absoluteUrl(localePath(locale)) },
+          { "@type": "ListItem", position: 2, name: page.hero.eyebrow, item: pageUrl },
         ],
       },
     ],

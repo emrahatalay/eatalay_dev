@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import type { CapabilitiesPage, CapabilityPage } from "@/core/application/use-cases/get-capability-page";
 import type { SiteMetadata } from "@/core/application/use-cases/get-site-metadata";
 import type { Profile, Project } from "@/core/domain/entities";
 import { LOCALES, type Locale } from "@/core/domain/locale";
 import {
   absoluteUrl,
+  capabilitiesPath,
+  capabilityAlternates,
+  capabilityPath,
   languageAlternates,
   localePath,
   portfolioPath,
@@ -135,4 +139,62 @@ export function buildPortfolioMetadata({ locale, profile, title, description }: 
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
     formatDetection: { telephone: false, address: false, email: false },
   };
+}
+
+interface PageMetaInput {
+  readonly locale: Locale;
+  readonly profile: Profile;
+  readonly url: string;
+  readonly languages: Record<string, string>;
+  readonly title: string;
+  readonly description: string;
+  readonly keywords: readonly string[];
+}
+
+/** Shared metadata for the capability listing and its pages. The share image comes from the route's opengraph-image. */
+function pageMetadata({ locale, profile, url, languages, title, description, keywords }: PageMetaInput): Metadata {
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { absolute: title },
+    description,
+    keywords: [...keywords],
+    applicationName: siteConfig.name,
+    authors: [{ name: profile.name, url: siteConfig.url }],
+    creator: profile.name,
+    publisher: profile.name,
+    category: "technology",
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: siteConfig.name,
+      title,
+      description,
+      locale: siteConfig.ogLocale[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => siteConfig.ogLocale[l]),
+    },
+    twitter: { card: "summary_large_image", title, description },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+    formatDetection: { telephone: false, address: false, email: false },
+  };
+}
+
+export function buildCapabilityMetadata({ locale, profile, capability, slugs }: CapabilityPage): Metadata {
+  return pageMetadata({
+    locale,
+    profile,
+    url: absoluteUrl(capabilityPath(locale, capability.slug)),
+    languages: capabilityAlternates(slugs),
+    ...capability.seo,
+  });
+}
+
+export function buildCapabilitiesMetadata({ locale, profile, page }: CapabilitiesPage): Metadata {
+  return pageMetadata({
+    locale,
+    profile,
+    url: absoluteUrl(capabilitiesPath(locale)),
+    languages: languageAlternates(capabilitiesPath),
+    ...page.seo,
+  });
 }

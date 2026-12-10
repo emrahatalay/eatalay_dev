@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
-import { loadProjectSlugs } from "@/core/di/container";
-import { LOCALES } from "@/core/domain/locale";
-import { absoluteUrl, languageAlternates, localePath, portfolioPath, projectPath } from "@/shared/config/site";
+import { loadCapabilities, loadProjectSlugs } from "@/core/di/container";
+import { LOCALES, type Locale } from "@/core/domain/locale";
+import {
+  absoluteUrl,
+  capabilitiesPath,
+  capabilityAlternates,
+  capabilityPath,
+  languageAlternates,
+  localePath,
+  portfolioPath,
+  projectPath,
+} from "@/shared/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const home: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
@@ -31,5 +40,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...home, ...portfolio, ...projects];
+  const listing: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: absoluteUrl(capabilitiesPath(locale)),
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: { languages: languageAlternates(capabilitiesPath) },
+  }));
+
+  const perLocale = await Promise.all(LOCALES.map((locale) => loadCapabilities(locale)));
+  const capabilities: MetadataRoute.Sitemap = perLocale[0]!.flatMap((capability) => {
+    const slugs = Object.fromEntries(
+      LOCALES.map((l, i) => [l, perLocale[i]!.find((c) => c.id === capability.id)!.slug]),
+    ) as Record<Locale, string>;
+    return LOCALES.map((locale) => ({
+      url: absoluteUrl(capabilityPath(locale, slugs[locale])),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      alternates: { languages: capabilityAlternates(slugs) },
+    }));
+  });
+
+  return [...home, ...listing, ...capabilities, ...portfolio, ...projects];
 }
