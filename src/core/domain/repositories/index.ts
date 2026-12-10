@@ -1,5 +1,7 @@
 import type { Locale } from "../locale";
 import type {
+  CapabilitiesPageContent,
+  Capability,
   FaqItem,
   PageContent,
   Profile,
@@ -37,4 +39,9 @@ export interface TestimonialRepository {
 
 export interface ProjectRepository {
   getProjects(locale: Locale): Promise<readonly Project[]>;
+}
+
+export interface CapabilityRepository {
+  getCapabilities(locale: Locale): Promise<readonly Capability[]>;
+  getCapabilitiesPage(locale: Locale): Promise<CapabilitiesPageContent>;
 }

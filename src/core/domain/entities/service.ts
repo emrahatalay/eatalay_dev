@@ -1,3 +1,4 @@
+import type { CapabilityId } from "./capability";
 import type { ImageAsset } from "./common";
 
 /** Shipping a mobile app: a build log beside the released screen. */
@@ -69,6 +70,8 @@ export interface Service {
   readonly visual: ServiceVisual;
   /** A case study that shows this service in practice. */
   readonly showcase?: { readonly projectSlug: string; readonly label: string };
+  /** The capability page that covers this service in depth. */
+  readonly capabilityId?: CapabilityId;
 }
 
 /**

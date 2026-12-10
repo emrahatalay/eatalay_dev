@@ -56,3 +56,22 @@ export function languageAlternates(pathFor: (locale: Locale) => string = localeP
   const entries = LOCALES.map((l) => [l, absoluteUrl(pathFor(l))] as const);
   return { ...Object.fromEntries(entries), "x-default": absoluteUrl(pathFor(DEFAULT_LOCALE)) };
 }
+
+/** Folder of the capability pages per locale. */
+const CAPABILITIES_SEGMENT: Record<Locale, string> = { tr: "yetkinlikler", en: "capabilities" };
+
+/** Public path of the capability listing, e.g. "/yetkinlikler" or "/en/capabilities". */
+export function capabilitiesPath(locale: Locale): string {
+  const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+  return `${prefix}/${CAPABILITIES_SEGMENT[locale]}`;
+}
+
+/** Public path of a capability page; the slug is the one in that locale. */
+export function capabilityPath(locale: Locale, slug: string): string {
+  return `${capabilitiesPath(locale)}/${slug}`;
+}
+
+/** hreflang map for a capability page, whose slug differs per locale. */
+export function capabilityAlternates(slugs: Readonly<Record<Locale, string>>): Record<string, string> {
+  return languageAlternates((l) => capabilityPath(l, slugs[l]));
+}
