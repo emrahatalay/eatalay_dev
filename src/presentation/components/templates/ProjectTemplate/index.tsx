@@ -6,6 +6,7 @@ import { ProjectCta } from "@/presentation/components/organisms/ProjectCta";
 import { ProjectFacts } from "@/presentation/components/organisms/ProjectFacts";
 import { ProjectGallery } from "@/presentation/components/organisms/ProjectGallery";
 import { ProjectHero } from "@/presentation/components/organisms/ProjectHero";
+import { ProjectPlay } from "@/presentation/components/organisms/ProjectPlay";
 import { ProjectMechanics } from "@/presentation/components/organisms/ProjectMechanics";
 import { ProjectRoadmap } from "@/presentation/components/organisms/ProjectRoadmap";
 import { ProjectRoster } from "@/presentation/components/organisms/ProjectRoster";
@@ -34,6 +35,7 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
 
   const navItems: NavItem[] = [
     { href: "#top", label: project.labels.nav },
+    ...(project.play ? [{ href: "#play", label: t("Project.navPlay") }] : []),
     { href: "#story", label: t("Project.navStory") },
     { href: "#screens", label: t("Project.navScreens") },
     { href: "#code", label: t("Project.navCode") },
@@ -66,6 +68,7 @@ export function ProjectTemplate({ page }: { readonly page: ProjectPage }) {
       />
       <main id="main" tabIndex={-1}>
         <ProjectFacts facts={project.facts} />
+        {project.play && <ProjectPlay play={project.play} />}
         <ProjectStory story={project.story} {...frame} />
         <ProjectGallery shots={project.gallery} title={project.labels.galleryTitle} hint={project.labels.galleryHint} {...frame} />
         <ProjectMechanics mechanics={project.mechanics} eyebrow={project.labels.mechanicsEyebrow} {...frame} />

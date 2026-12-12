@@ -149,7 +149,14 @@
     "next": "Sırada",
     "ctaEyebrow": "Birlikte yapalım",
     "ctaPrimary": "Görüşme ayarla",
-    "capability": "Bu projenin öne çıkardığı yetkinlik:"
+    "capability": "Bu projenin öne çıkardığı yetkinlik:",
+    "navPlay": "Oyna",
+    "play": "Tarayıcıda oyna",
+    "playEyebrow": "Tarayıcıda oyna",
+    "playStart": "Oyunu başlat",
+    "playFullscreen": "Tam ekran",
+    "playNewTab": "Yeni sekmede aç",
+    "playFrame": "Oyun"
   },
   "Capabilities": {
     "count": "{areas} alan · {products} ürün"

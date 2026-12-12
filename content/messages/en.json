@@ -149,7 +149,14 @@
     "next": "Up next",
     "ctaEyebrow": "Let's build one",
     "ctaPrimary": "Book a call",
-    "capability": "The capability this project shows:"
+    "capability": "The capability this project shows:",
+    "navPlay": "Play",
+    "play": "Play in your browser",
+    "playEyebrow": "Play in your browser",
+    "playStart": "Start the game",
+    "playFullscreen": "Full screen",
+    "playNewTab": "Open in a new tab",
+    "playFrame": "Game"
   },
   "Capabilities": {
     "count": "{areas} areas · {products} products"

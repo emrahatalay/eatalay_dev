@@ -1,0 +1,38 @@
+.play {
+  display: grid;
+  gap: 28px;
+  margin-top: 90px;
+  padding: 48px clamp(16px, 4vw, 56px) 36px;
+  border-radius: var(--radius-lg);
+  color: var(--on-night);
+  background: linear-gradient(180deg, var(--p-block-2), var(--p-block) 70%);
+  scroll-margin-top: 24px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-cool-ink);
+}
+
+.title {
+  margin-top: 12px;
+  font-size: var(--fs-section);
+}
+
+.text {
+  max-width: 620px;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(var(--on-night-rgb), 0.75);
+}
+
+.note {
+  max-width: 720px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(var(--on-night-rgb), 0.6);
+}

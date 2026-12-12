@@ -151,6 +151,18 @@ export interface ProjectRoadmap {
   readonly note: string;
 }
 
+/** A build of the product that runs right on the page, e.g. a game's web export. */
+export interface ProjectPlay {
+  /** Page that runs the build; loaded into a frame only after the visitor asks for it. */
+  readonly url: string;
+  readonly title: string;
+  readonly text: string;
+  /** Practical line under the frame: download size, controls, supported devices. */
+  readonly note: string;
+  /** Still shown until the build is started. */
+  readonly poster: ImageAsset;
+}
+
 export interface ProjectCta {
   readonly title: string;
   readonly text: string;
@@ -191,6 +203,8 @@ export interface Project {
   /** Address shown in the browser bar when `device` is "browser". */
   readonly displayUrl?: string;
   readonly link: ProjectLink;
+  /** Playable build shown on the page, when there is one. */
+  readonly play?: ProjectPlay;
   readonly labels: ProjectLabels;
   readonly palette: ProjectPalette;
   readonly schema: ProjectSchema;

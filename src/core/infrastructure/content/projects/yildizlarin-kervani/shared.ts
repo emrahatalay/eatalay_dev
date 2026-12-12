@@ -5,6 +5,7 @@ import map from "@/assets/images/yildizlarin-kervani/map.webp";
 import mecca from "@/assets/images/yildizlarin-kervani/mecca.webp";
 import night from "@/assets/images/yildizlarin-kervani/night.webp";
 import night2 from "@/assets/images/yildizlarin-kervani/night2.webp";
+import play from "@/assets/images/yildizlarin-kervani/play.webp";
 import pause from "@/assets/images/yildizlarin-kervani/pause.webp";
 import quit from "@/assets/images/yildizlarin-kervani/quit.webp";
 import settings from "@/assets/images/yildizlarin-kervani/settings.webp";
@@ -16,10 +17,16 @@ import title from "@/assets/images/yildizlarin-kervani/title.webp";
  */
 export const SHOTS = { day, end, map, mecca, night, night2, pause, quit, settings, title } as const;
 
+/** 16:9 title screen, the poster of the playable web build. */
+export const PLAY_POSTER = play;
+
 export const SLUG = "yildizlarin-kervani";
 
 /** Portfolio listing facts, the same in every language. */
 export const LISTING = { kind: "game", status: "in-development", publishedAt: "2026-12", device: "landscape" } as const;
+
+/** Web export of the game on GitHub Pages (tools/publish_web.sh in the game repo). */
+export const PLAY_URL = "https://emrahatalay.github.io/yildizlarin-kervani/";
 
 export const REPOSITORY_URL = "https://github.com/emrahatalay/yildizlarin-kervani";
 

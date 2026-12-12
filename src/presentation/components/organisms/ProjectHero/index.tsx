@@ -45,7 +45,11 @@ export function ProjectHero({ project, header }: ProjectHeroProps) {
           <p className={styles.summary}>{hero.summary}</p>
 
           <div className={styles.actions}>
-            <ButtonLink href="#screens">{t("screens")}</ButtonLink>
+            {project.play ? (
+              <ButtonLink href="#play">{t("play")}</ButtonLink>
+            ) : (
+              <ButtonLink href="#screens">{t("screens")}</ButtonLink>
+            )}
             <ButtonLink href={link.url} variant="inverse" target="_blank" rel="noopener noreferrer">
               {link.label}
             </ButtonLink>
