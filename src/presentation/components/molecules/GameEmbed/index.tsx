@@ -15,6 +15,8 @@ export interface GameEmbedProps {
     readonly fullscreen: string;
     readonly newTab: string;
   };
+  /** Other pages of the same build, shown beside the new-tab link. */
+  readonly elsewhere?: readonly { readonly label: string; readonly url: string }[];
 }
 
 /** Screen locking is not in every DOM typing yet; this is the part used here. */
@@ -24,7 +26,7 @@ type LockableOrientation = ScreenOrientation & { lock?: (orientation: "landscape
  * A 16:9 game screen that shows a poster until the visitor starts it, so the page never downloads
  * the game on its own. Full screen also turns phones sideways where the browser allows it.
  */
-export function GameEmbed({ url, poster, labels }: GameEmbedProps) {
+export function GameEmbed({ url, poster, labels, elsewhere = [] }: GameEmbedProps) {
   const [started, setStarted] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
 
@@ -75,6 +77,11 @@ export function GameEmbed({ url, poster, labels }: GameEmbedProps) {
         <a className={styles.control} href={url} target="_blank" rel="noopener noreferrer">
           {labels.newTab} ↗
         </a>
+        {elsewhere.map((link) => (
+          <a key={link.url} className={styles.control} href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label} ↗
+          </a>
+        ))}
       </div>
     </div>
   );

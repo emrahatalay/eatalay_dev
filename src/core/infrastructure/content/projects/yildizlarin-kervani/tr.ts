@@ -1,5 +1,5 @@
 import type { Project } from "../../../../domain/entities";
-import { FOLLOW_SOURCE, LISTING, PALETTE, PLAY_POSTER, PLAY_URL, REPOSITORY_URL, SCHEMA, SHOTS, SLUG, STACK } from "./shared";
+import { FOLLOW_SOURCE, ITCH_URL, LISTING, PALETTE, PLAY_POSTER, PLAY_URL, REPOSITORY_URL, SCHEMA, SHOTS, SLUG, STACK } from "./shared";
 
 const kervanTr: Project = {
   slug: SLUG,
@@ -13,6 +13,7 @@ const kervanTr: Project = {
     text: "Telefondaki sürümün aynısı, Godot'nun web çıktısıyla tarayıcıda çalışıyor. Fareyle ya da parmağınla kervanı yönlendir; ilerlemen bu tarayıcıda saklanır.",
     note: "Başlatınca yaklaşık 20 MB iner. Fare ve dokunmayla oynanır; telefonda tam ekran oynamak daha rahat. Oyun şimdilik yalnızca Türkçe.",
     poster: { ...PLAY_POSTER, alt: "Başlık ekranı: Yıldızların Kervanı logosu ve yıldızlı çöl" },
+    elsewhere: [{ label: "itch.io sayfası", url: ITCH_URL }],
   },
   labels: {
     nav: "Oyun",

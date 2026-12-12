@@ -1,5 +1,5 @@
 import type { Project } from "../../../../domain/entities";
-import { FOLLOW_SOURCE, LISTING, PALETTE, PLAY_POSTER, PLAY_URL, REPOSITORY_URL, SCHEMA, SHOTS, SLUG, STACK } from "./shared";
+import { FOLLOW_SOURCE, ITCH_URL, LISTING, PALETTE, PLAY_POSTER, PLAY_URL, REPOSITORY_URL, SCHEMA, SHOTS, SLUG, STACK } from "./shared";
 
 const kervanEn: Project = {
   slug: SLUG,
@@ -13,6 +13,7 @@ const kervanEn: Project = {
     text: "The same build as on the phone, running in your browser as Godot's web export. Steer the caravan with the mouse or your finger; your progress is kept in this browser.",
     note: "Starting it downloads about 20 MB. Plays with mouse or touch; on a phone, full screen plays best. The game is Turkish only for now.",
     poster: { ...PLAY_POSTER, alt: "Title screen: the Caravan of the Stars logo over a starry desert" },
+    elsewhere: [{ label: "itch.io page", url: ITCH_URL }],
   },
   labels: {
     nav: "Game",

@@ -28,6 +28,7 @@ export const LISTING = { kind: "game", status: "in-development", publishedAt: "2
 /** Web export of the game on GitHub Pages (tools/publish_web.sh in the game repo). */
 export const PLAY_URL = "https://emrahatalay.github.io/yildizlarin-kervani/";
 
+export const ITCH_URL = "https://emrahatalay.itch.io/yildizlarin-kervani";
 export const REPOSITORY_URL = "https://github.com/emrahatalay/yildizlarin-kervani";
 
 /** The game's own night: indigo sky, lantern gold, warm sand. */

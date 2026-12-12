@@ -21,6 +21,7 @@ export function ProjectPlay({ play }: { readonly play: Play }) {
       <GameEmbed
         url={play.url}
         poster={play.poster}
+        elsewhere={play.elsewhere}
         labels={{
           frame: `${t("playFrame")}: ${play.title}`,
           start: t("playStart"),

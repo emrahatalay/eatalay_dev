@@ -161,6 +161,14 @@ export interface ProjectPlay {
   readonly note: string;
   /** Still shown until the build is started. */
   readonly poster: ImageAsset;
+  /** Other places the same build is published, e.g. its itch.io page. */
+  readonly elsewhere?: readonly PlayLink[];
+}
+
+/** A page outside the site where the build can also be played or downloaded. */
+export interface PlayLink {
+  readonly label: string;
+  readonly url: string;
 }
 
 export interface ProjectCta {
