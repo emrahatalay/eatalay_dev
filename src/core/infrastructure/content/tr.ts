@@ -5,6 +5,7 @@ import { SHOTS as hatimShots } from "./projects/hatim-app/shared";
 import hizir from "./projects/hizir/tr";
 import izlyApp from "./projects/izly-app/tr";
 import outOfOffice from "./projects/out-of-office/tr";
+import kervan from "./projects/yildizlarin-kervani/tr";
 import { SHOTS as gameShots } from "./projects/out-of-office/shared";
 import { AVATAR, EMAIL, KNOWS_ABOUT, PHOTO, SOCIALS } from "./shared";
 
@@ -274,7 +275,7 @@ const tr: LocaleDictionary = {
   testimonials: [],
 
   // Listed newest first (by publishedAt) on the portfolio page; the home page previews the newest.
-  projects: [izlyApp, hizir, outOfOffice, hatimApp],
+  projects: [kervan, izlyApp, hizir, outOfOffice, hatimApp],
 
   capabilities,
   capabilitiesPage,

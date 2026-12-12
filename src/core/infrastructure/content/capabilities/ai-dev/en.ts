@@ -48,6 +48,10 @@ const aiDev: Capability = {
       projectSlug: "hatim-app",
       note: "Every package has its own rules document covering architecture, religious and visual guidelines. The agent reads the relevant one instead of scanning the project, and every screen is verified in the simulator.",
     },
+    {
+      projectSlug: "yildizlarin-kervani",
+      note: "Art was generated with Nano Banana and sound with ElevenLabs; the agent drove the Godot editor, played the game and checked it with screenshots. Every build was tried on a real Android phone.",
+    },
   ],
   approach: [
     {
@@ -90,16 +94,16 @@ const aiDev: Capability = {
       id: "projects",
       question: "Which products were built this way?",
       answer:
-        "The four products shown on this page: izly app (SaaS), Hızır (desktop), Out of Office (Unity game) and Hatim App (mobile and web). Each case study describes its workflow in detail.",
+        "The five products shown on this page: izly app (SaaS), Hızır (desktop), Out of Office (Unity game), Hatim App (mobile and web) and Caravan of the Stars (Godot game). Each case study describes its workflow in detail.",
     },
   ],
   card: {
-    text: "Parallel production with an agent team; architecture, review and the release call stay with a person. The shared method behind four products.",
+    text: "Parallel production with an agent team; architecture, review and the release call stay with a person. The shared method behind five products.",
   },
   seo: {
     title: "AI-Assisted Software Development · Emrah Atalay",
     description:
-      "Parallel software development with AI agents: research, code, tests and docs by agents, architecture and approval by a person. Proven on four products.",
+      "Parallel software development with AI agents: research, code, tests and docs by agents, architecture and approval by a person. Proven on five products.",
     keywords: [
       "AI-assisted software development",
       "AI app development",

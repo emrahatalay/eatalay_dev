@@ -62,3 +62,40 @@
 .image {
   object-fit: cover;
 }
+
+/* The same phone on its side: 20:9 wide, camera island on the left, buttons on top. */
+.landscape {
+  width: 560px;
+  aspect-ratio: 20 / 9;
+  padding: 1.6%;
+  border-radius: 6% / 13%;
+}
+
+.landscape::before {
+  right: auto;
+  top: -3px;
+  left: 22%;
+  width: 12%;
+  height: 3px;
+}
+
+.landscape::after {
+  top: -3px;
+  left: auto;
+  right: 18%;
+  width: 7%;
+  height: 3px;
+  box-shadow: none;
+}
+
+.landscape .screen {
+  border-radius: 4.6% / 10%;
+}
+
+.landscape .screen::after {
+  top: 50%;
+  left: 1.6%;
+  width: 1.2%;
+  height: 26%;
+  transform: translateY(-50%);
+}

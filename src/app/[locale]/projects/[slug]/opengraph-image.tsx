@@ -46,7 +46,8 @@ export default async function ProjectOpenGraphImage({
   const page = await loadProjectPage(locale, slug);
   const font = await readFile(join(process.cwd(), "src/assets/fonts/ArchivoBlack-Regular.ttf"));
   const project = page?.project;
-  const wide = project?.device === "desktop" || project?.device === "browser";
+  const wide = project?.device === "desktop" || project?.device === "browser" || project?.device === "landscape";
+  const sideways = project?.device === "landscape";
   const shots = project
     ? wide
       ? [await screenshotDataUri(slug, project.hero.phones[0].image.src, 1120)]
@@ -82,7 +83,7 @@ export default async function ProjectOpenGraphImage({
             {project?.hero.eyebrow ?? "eatalay.dev"}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 104, lineHeight: 0.95 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", fontSize: titleSize(project?.hero.title ?? ""), lineHeight: 0.95 }}>
               {displayTitle(project?.hero.title ?? "", locale)}
             </div>
             <div style={{ display: "flex", fontSize: 40, color: project?.palette.soft ?? "#f05a1a", marginTop: 12 }}>
@@ -106,19 +107,28 @@ export default async function ProjectOpenGraphImage({
                 top: 150,
                 left: 10,
                 width: 600,
-                borderRadius: 16,
+                borderRadius: sideways ? 34 : 16,
+                padding: sideways ? 10 : 0,
                 overflow: "hidden",
-                background: "#1b1925",
+                background: sideways ? "#16141f" : "#1b1925",
                 border: "2px solid rgba(255,255,255,.18)",
                 transform: "rotate(-3deg)",
               }}
             >
-              <div style={{ display: "flex", gap: 8, padding: "10px 14px" }}>
-                {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
-                  <div key={c} style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: c }} />
-                ))}
-              </div>
-              <img src={shots[0]} width={600} height={375} style={{ objectFit: "cover", objectPosition: "left top" }} alt="" />
+              {sideways ? null : (
+                <div style={{ display: "flex", gap: 8, padding: "10px 14px" }}>
+                  {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+                    <div key={c} style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: c }} />
+                  ))}
+                </div>
+              )}
+              <img
+                src={shots[0]}
+                width={sideways ? 580 : 600}
+                height={sideways ? 261 : 375}
+                style={{ objectFit: "cover", objectPosition: sideways ? "center" : "left top", borderRadius: sideways ? 24 : 0 }}
+                alt=""
+              />
             </div>
           ) : null}
           {(wide ? [] : shots).map((uri, i) =>
@@ -162,6 +172,12 @@ function footerLine(badges: readonly string[], maxLength = 44): string {
 }
 
 /** Titles are set in capitals, except all-lowercase brand names (e.g. "izly app"), which stay as written. */
+/** Display size for the title: 104px, smaller when its longest word would not fit the 572px text column. */
+function titleSize(title: string): number {
+  const longest = Math.max(0, ...title.split(/\s+/).map((word) => word.length));
+  return longest > 9 ? Math.floor((104 * 9) / longest) : 104;
+}
+
 function displayTitle(title: string, locale: string): string {
   return title === title.toLocaleLowerCase(locale) ? title : title.toLocaleUpperCase(locale);
 }

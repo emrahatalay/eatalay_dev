@@ -40,6 +40,10 @@ const game: Capability = {
       projectSlug: "out-of-office",
       note: "İK robotundan kaçan son insan çalışanın sonsuz koşu oyunu: beş dünya, oyuncunun alışkanlıklarını öğrenen engel yönetmeni, meslek otomasyonu, günlük görevler ve açık kaynak, katmanlı C# mimarisi.",
     },
+    {
+      projectSlug: "yildizlarin-kervani",
+      note: "Çölü geçen bir kervanın yan kaydırmalı Android oyunu: beş şehir, gündüz ve gece atmosferi, animasyonlu menüler ve imzalı APK. Godot 4 ve GDScript ile, açık kaynak.",
+    },
   ],
   approach: [
     {

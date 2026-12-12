@@ -40,6 +40,10 @@ const game: Capability = {
       projectSlug: "out-of-office",
       note: "An endless runner about the last human employee fleeing an HR robot: five worlds, an obstacle director that learns the player's habits, job automation, daily missions and an open source, layered C# architecture.",
     },
+    {
+      projectSlug: "yildizlarin-kervani",
+      note: "A side-scrolling Android game about a caravan crossing the desert: five cities, day and night moods, animated menus and a signed APK. Made with Godot 4 and GDScript, open source.",
+    },
   ],
   approach: [
     {

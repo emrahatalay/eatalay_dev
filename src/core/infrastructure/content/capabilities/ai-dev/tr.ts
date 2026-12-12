@@ -48,6 +48,10 @@ const aiDev: Capability = {
       projectSlug: "hatim-app",
       note: "Her paketin kendi kural belgesi var: mimari, dini ve görsel kurallar. Ajan projeyi baştan taramaz, ilgili belgeyi okur; her ekran simülatörde doğrulanır.",
     },
+    {
+      projectSlug: "yildizlarin-kervani",
+      note: "Görseller Nano Banana ile üretildi, sesler ElevenLabs ile; ajan Godot editörünü sürdü, oyunu oynattı ve ekran görüntüleriyle doğruladı. Her sürüm gerçek bir Android telefonda denendi.",
+    },
   ],
   approach: [
     {
@@ -90,16 +94,16 @@ const aiDev: Capability = {
       id: "projects",
       question: "Bu yöntemle hangi ürünler geliştirildi?",
       answer:
-        "Bu sayfada kanıt olarak gösterilen dört ürün: izly app (SaaS), Hızır (masaüstü), Son Mesai (Unity oyunu) ve Hatim App (mobil ve web). Her birinin vaka çalışmasında iş akışı ayrıca anlatılıyor.",
+        "Bu sayfada kanıt olarak gösterilen beş ürün: izly app (SaaS), Hızır (masaüstü), Son Mesai (Unity oyunu), Hatim App (mobil ve web) ve Yıldızların Kervanı (Godot oyunu). Her birinin vaka çalışmasında iş akışı ayrıca anlatılıyor.",
     },
   ],
   card: {
-    text: "Ajan ekibiyle paralel üretim; mimari, inceleme ve yayın kararı insanda. Dört ürünün ortak yöntemi.",
+    text: "Ajan ekibiyle paralel üretim; mimari, inceleme ve yayın kararı insanda. Beş ürünün ortak yöntemi.",
   },
   seo: {
     title: "Yapay Zeka ile Yazılım Geliştirme · Emrah Atalay",
     description:
-      "Yapay zeka ajanlarıyla paralel yazılım geliştirme: araştırma, kod, test ve belge ajanlarda, mimari ve onay insanda. Dört üründe kanıtlanmış yöntem.",
+      "Yapay zeka ajanlarıyla paralel yazılım geliştirme: araştırma, kod, test ve belge ajanlarda, mimari ve onay insanda. Beş üründe kanıtlanmış yöntem.",
     keywords: [
       "yapay zeka ile yazılım geliştirme",
       "yapay zeka ile uygulama geliştirme",

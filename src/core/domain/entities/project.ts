@@ -167,8 +167,11 @@ export interface ProjectTeaser {
 /** What kind of product a project is; drives the portfolio filter. */
 export type ProjectKind = "game" | "app" | "web" | "automation";
 
-/** What the screenshots were taken on; decides the frame they are drawn in. */
-export type ProjectDevice = "phone" | "desktop" | "browser";
+/**
+ * What the screenshots were taken on; decides the frame they are drawn in.
+ * "phone" is a tall phone, "landscape" the same phone held sideways (for landscape games).
+ */
+export type ProjectDevice = "phone" | "landscape" | "desktop" | "browser";
 
 /** Where the product stands today. */
 export type ProjectStatus = "live" | "in-development";
