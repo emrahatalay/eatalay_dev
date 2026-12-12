@@ -1,6 +1,6 @@
 import type { ImageAsset } from "./common";
 
-export type SocialNetwork = "github" | "linkedin" | "instagram";
+export type SocialNetwork = "github" | "linkedin" | "instagram" | "itchio";
 
 export interface SocialLink {
   readonly network: SocialNetwork;

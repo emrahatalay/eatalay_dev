@@ -1,12 +1,13 @@
 import type { ComponentType, SVGProps } from "react";
 import type { SocialLink, SocialNetwork } from "@/core/domain/entities";
-import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/presentation/components/atoms/Icon";
+import { GithubIcon, InstagramIcon, ItchioIcon, LinkedinIcon } from "@/presentation/components/atoms/Icon";
 import styles from "./SocialLinks.module.css";
 
 const icons: Record<SocialNetwork, ComponentType<SVGProps<SVGSVGElement> & { size?: number }>> = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   instagram: InstagramIcon,
+  itchio: ItchioIcon,
 };
 
 export function SocialLinks({ links }: { readonly links: readonly SocialLink[] }) {

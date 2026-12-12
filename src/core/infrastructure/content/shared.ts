@@ -13,6 +13,7 @@ export const SOCIALS: readonly SocialLink[] = [
   { network: "github", label: "GitHub", url: "https://github.com/emrahatalay" },
   { network: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/emrahatalay" },
   { network: "instagram", label: "Instagram", url: "https://instagram.com/emrahatalay.ai" },
+  { network: "itchio", label: "itch.io", url: "https://emrahatalay.itch.io" },
 ];
 
 export const KNOWS_ABOUT = [

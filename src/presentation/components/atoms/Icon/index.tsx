@@ -91,6 +91,17 @@ export const InstagramIcon = (p: IconProps) => (
   </svg>
 );
 
+/** A small storefront with an awning, the shape itch.io uses for its mark. */
+export const ItchioIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M3 9 5 4h14l2 5" />
+    <path d="M3 9a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0" />
+    <path d="M4.5 11.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6.5" />
+    <circle cx="9.5" cy="15.5" r="1" fill="currentColor" />
+    <circle cx="14.5" cy="15.5" r="1" fill="currentColor" />
+  </svg>
+);
+
 export const SearchIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <circle cx="11" cy="11" r="6.5" />
